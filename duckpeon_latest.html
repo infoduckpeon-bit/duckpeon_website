@@ -68,7 +68,7 @@ button{font:inherit;color:inherit;background:none;border:none;cursor:pointer}
   0%,100%{filter:drop-shadow(0 0 4px rgba(226,99,140,.30)) drop-shadow(0 0 12px rgba(226,99,140,.18))}
   50%{filter:drop-shadow(0 0 8px rgba(226,99,140,.70)) drop-shadow(0 0 22px rgba(226,99,140,.35))}}
 /* On dark aubergine surfaces the glow can be brighter */
-.overlay .brand-d,.hero .brand-d,.statement .brand-d,.work .brand-d{
+.overlay .brand-d,.hero .brand-d,.work .brand-d{
   filter:drop-shadow(0 0 6px rgba(246,161,189,.5)) drop-shadow(0 0 20px rgba(226,99,140,.3))}
 @media(prefers-reduced-motion:reduce){.brand-d{animation:none}}
 
@@ -380,82 +380,6 @@ h1,h2,h3{color:var(--fg);overflow-wrap:break-word}
   .hero-hl br{content:" ";display:inline;font-size:0}
   .hero-hl br::after{content:" ";font-size:1rem}
   .hero-content{padding-top:clamp(64px,11vh,96px)}}
-
-/* ═══ STATEMENT ═══ */
-
-.statement-h{position:relative;z-index:3;text-align:center;
-  font-size:clamp(42px,7.8vw,132px);font-weight:700;letter-spacing:-.048em;
-  line-height:1;max-width:13ch;margin:0 auto;color:var(--aubergine);
-  padding:0 var(--edge);
-  text-shadow:0 2px 22px rgba(244,237,226,.75)}
-.statement-h .hl{color:var(--pink)}
-/* ── STATEMENT: natural scroll, not pinned ── */
-/* Section is one tall canvas. Video is the visual anchor at center,
-   text overlays it, and images sit alongside at various scroll depths.
-   Everything moves as you scroll — images travel with slight parallax
-   offsets so the composition assembles/dismantles naturally.          */
-.statement{position:relative;padding-top:clamp(60px,10vw,140px);padding-bottom:0}
-
-/* Wrapper that contains the whole composition — video, text, floats.
-   Its height dictates how much scroll space the whole scene takes.    */
-.stmt-scene{position:relative;width:100%;
-  /* image scroll area (220vh) + full-viewport mission video (100vh) = 320vh */
-  height:320vh}
-
-.statement-h{position:absolute;z-index:5;left:50%;top:50vh;
-  transform:translate(-50%,-50%);
-  text-align:center;
-  font-size:clamp(42px,7.8vw,132px);font-weight:700;letter-spacing:-.048em;
-  line-height:1;max-width:13ch;color:var(--aubergine);
-  padding:0 var(--edge);
-  text-shadow:0 2px 22px rgba(244,237,226,.75)}
-
-/* Central portrait video — anchored around the text vertically */
-.stmt-video{position:absolute;z-index:2;overflow:hidden;
-  width:auto;height:82vh;aspect-ratio:9/16;
-  left:50%;top:50vh;transform:translate(-50%,-50%);
-  border-radius:2px;
-  box-shadow:0 40px 90px -32px rgba(226,99,140,.5),
-             0 20px 60px -20px rgba(98,35,114,.35)}
-.stmt-video video{width:100%;height:100%;object-fit:cover;display:block}
-/* soft cream tint to keep the aubergine text readable over the video */
-.stmt-video::after{content:'';position:absolute;inset:0;
-  background:rgba(244,237,226,.22);pointer-events:none}
-
-/* Flanking media — positioned at varied depths along the scene height.
-   Each image sits at a different top offset so as you scroll, one after
-   another comes into view naturally. Parallax adds slight drift.       */
-.stmt-fl{position:absolute;z-index:3;overflow:hidden;will-change:transform;
-  box-shadow:0 30px 80px -32px rgba(31,21,24,.5);border-radius:2px}
-.stmt-fl img,.stmt-fl video{width:100%;height:100%;object-fit:cover;display:block}
-
-/* Positions — spread across the 280vh scene, alternating left/right, so
-   each new image enters as you scroll past the previous one.           */
-.stmt-fl.a{width:clamp(160px,22vw,340px);aspect-ratio:3/4;left:3%;top:12vh}
-.stmt-fl.b{width:clamp(150px,20vw,300px);aspect-ratio:4/5;right:4%;top:38vh}
-.stmt-fl.c{width:clamp(160px,22vw,340px);aspect-ratio:9/16;left:5%;top:78vh}
-.stmt-fl.d{width:clamp(150px,20vw,290px);aspect-ratio:1/1;right:6%;top:110vh}
-.stmt-fl.e{width:clamp(140px,18vw,260px);aspect-ratio:16/10;left:8%;top:150vh}
-.stmt-fl.f{width:clamp(150px,20vw,300px);aspect-ratio:5/4;right:5%;top:180vh}
-/* final: the mission video, wider landscape, sits below the text scene */
-.stmt-fl.g{width:100vw;height:100vh;aspect-ratio:auto;
-  left:0;top:220vh;transform:none;
-  /* edge-to-edge: escape any padding, no rounded corners, no shadow */
-  border-radius:0;box-shadow:none}
-.stmt-fl.g video{width:100%;height:100%;object-fit:cover;background:var(--aubergine)}
-
-@media(max-width:900px){
-  .stmt-scene{height:340vh}
-  .stmt-video{height:60vh}
-  .stmt-fl{width:auto}
-  .stmt-fl.a{width:34vw;top:8vh;left:-4%}
-  .stmt-fl.b{width:34vw;top:36vh;right:-4%}
-  .stmt-fl.c{width:32vw;top:80vh;left:-3%}
-  .stmt-fl.d{width:32vw;top:118vh;right:-3%}
-  .stmt-fl.e{display:none}
-  .stmt-fl.f{display:none}
-  .stmt-fl.g{width:100vw;height:100vh;top:240vh;left:0;transform:none}
-}
 
 /* ═══ WORK ═══ */
 .work{padding-left:0;padding-right:0}
@@ -933,6 +857,8 @@ h1,h2,h3{color:var(--fg);overflow-wrap:break-word}
 <link rel="stylesheet" href="asset/hero/desktop-hero.css">
 <link rel="stylesheet" href="asset/why_choose_us/why-choose.css">
 <link rel="stylesheet" href="asset/services/service-helix.css">
+<link rel="stylesheet" href="asset/showreel/showreel.css">
+<script src="asset/showreel/showreel.js" defer></script>
 <script src="asset/services/service-helix.js" defer></script>
 </head>
 <body>
@@ -1012,24 +938,25 @@ h1,h2,h3{color:var(--fg);overflow-wrap:break-word}
   </div>
 </section>
 
-<!-- STATEMENT -->
-<section class="statement" id="studio"
+<!-- SHOWREEL: contained film preview, served from R2. -->
+<section class="showreel" id="studio" aria-label="Duckpeon showreel"
   data-bg="244,237,226" data-fg="31,21,24" data-mu="107,90,82" data-ln="107,90,82" data-lna=".18" data-ac="226,99,140">
-  <div class="stmt-scene">
-    <figure class="stmt-video" id="stmt-video">
-      <video src="https://commondatastorage.googleapis.com/gtv-videos-bucket/sample/ForBiggerFun.mp4" muted loop playsinline autoplay preload="metadata"></video>
-    </figure>
-    <figure class="stmt-fl a" data-beat="2"><img src="https://picsum.photos/seed/dpx-p0/720/900" alt=""></figure>
-    <figure class="stmt-fl b" data-beat="2"><img src="https://picsum.photos/seed/dpx-p1/720/900" alt=""></figure>
-    <figure class="stmt-fl c" data-beat="3"><img src="https://picsum.photos/seed/dpx-sc/640/1140" alt=""></figure>
-    <figure class="stmt-fl d" data-beat="3"><img src="https://picsum.photos/seed/dpx-sd/700/700" alt=""></figure>
-    <figure class="stmt-fl e" data-beat="4"><img src="https://picsum.photos/seed/dpx-se/720/450" alt=""></figure>
-    <figure class="stmt-fl f" data-beat="4"><img src="https://picsum.photos/seed/dpx-sf/700/560" alt=""></figure>
-    <figure class="stmt-fl g" data-beat="5"><video src="https://commondatastorage.googleapis.com/gtv-videos-bucket/sample/BigBuckBunny.mp4" muted loop playsinline preload="auto"></video></figure>
-    <h2 class="statement-h split">Content that captivates today &amp; converts <span class="ser hl">tomorrow.</span></h2>
-  </div>
+  <figure class="showreel__figure">
+    <div class="showreel__slot">
+      <div class="showreel__frame">
+        <img class="showreel__poster" src="asset/showreel/showreel-poster.jpg" alt="" loading="lazy" width="640" height="368">
+        <!-- Public HTTPS MP4 URL only; never put R2 credentials here. -->
+        <video class="showreel__video" data-src="https://pub-231d33b88e1a479ab71ef7daf1f2aea9.r2.dev/showreel-v1.mp4" muted loop playsinline preload="none"
+          poster="asset/showreel/showreel-poster.jpg" tabindex="0" role="button" aria-haspopup="dialog" aria-label="Open showreel fullscreen" hidden></video>
+        <button class="showreel__close" type="button" aria-label="Close fullscreen showreel" hidden>
+          <svg viewBox="0 0 24 24" width="24" height="24" fill="none" aria-hidden="true"><path d="m6 6 12 12M18 6 6 18" stroke="currentColor" stroke-width="1.5"/></svg>
+        </button>
+        <p class="showreel__status" role="status" hidden></p>
+      </div>
+    </div>
+    <figcaption class="showreel__caption"><span>Duckpeon / Showreel</span><span class="showreel__duration" aria-label="Duration: 43 seconds">00:43</span></figcaption>
+  </figure>
 </section>
-
 
 <!-- CLIENTS: follows the showreel section -->
 <section class="clients band" id="clients">
@@ -1503,7 +1430,7 @@ document.querySelectorAll('.rv,.split,.clip,.srow').forEach(el=>io.observe(el));
 /* ═══ VIDEO MANAGEMENT ═══ */
 (function(){const vio=new IntersectionObserver(es=>es.forEach(e=>{
   if(e.isIntersecting)e.target.play().catch(()=>{});else e.target.pause()
-}),{threshold:.05});document.querySelectorAll('video').forEach(v=>vio.observe(v))})();
+}),{threshold:.05});document.querySelectorAll('video:not(.showreel__video)').forEach(v=>vio.observe(v))})();
 
 /* ═══ CURSOR ═══ */
 const Cursor=(()=>{const el=document.getElementById('cursor');
@@ -1524,34 +1451,6 @@ const Cursor=(()=>{const el=document.getElementById('cursor');
     d.style.left=(col/(cols-1)*100)+'%';d.style.top=(r/(rows-1)*100)+'%';
     d.style.transform='translate(-50%,-50%)';c.appendChild(d)}})();
 
-/* ═══ STATEMENT PARALLAX ═══
-   Images live in normal scroll flow (they move as you scroll). We add
-   subtle per-element parallax on top so some drift up faster/slower —
-   this gives the composition depth without pinning anything.          */
-const stmtFloats = [...document.querySelectorAll('.stmt-fl')];
-/* Each element gets a small speed factor. Positive = slower than scroll
-   (appears to lag/rise into view), negative = faster (moves away quicker).
-   Values are tiny — Arpeggio's effect is subtle, not dramatic.        */
-const stmtSpeeds = { a: 0.10, b: -0.08, c: 0.12, d: -0.10, e: 0.08, f: -0.06, g: 0.0 };
-
-function stmtStep(){
-  if(REDUCED) return;
-  const vh = innerHeight;
-  stmtFloats.forEach(el => {
-    const r = el.getBoundingClientRect();
-    if(r.bottom < -400 || r.top > vh + 400) return;   // skip off-screen
-    // How far the element's center is from viewport center, normalized
-    const mid = (r.top + r.height/2 - vh/2) / vh;
-    // Speed factor from the map, keyed by the letter class (a..g)
-    const key = [...el.classList].find(c => stmtSpeeds[c] !== undefined);
-    const speed = stmtSpeeds[key] || 0;
-    const y = mid * speed * 220;
-    // .g needs its CSS translateX(-50%) preserved
-    const xShift = key === 'g' ? 'translateX(-50%)' : '';
-    el.style.transform = `${xShift} translate3d(0, ${y}px, 0)`;
-  });
-}
-
 /* ═══ SCROLL SYSTEM ═══ */
 const root=document.documentElement;
 const heroMedia=document.getElementById('hero-media');
@@ -1568,7 +1467,7 @@ const PALETTES=[...document.querySelectorAll('[data-bg]')].map(el=>({
   ac:el.dataset.ac.split(',').map(Number),lna:parseFloat(el.dataset.lna)}));
 
 const LABELS=[
-  ['.hero','SEC 01 — INDEX'],['.statement','SEC 02 — STUDIO'],
+  ['.hero','SEC 01 — INDEX'],['.showreel','SEC 02 — SHOWREEL'],
   ['.work','SEC 03 — WORK'],['.case','SEC 04 — CASE'],
   ['.services','SEC 05 — SERVICES'],['.bento','SEC 06 — WHY US'],
   ['.faq','SEC 07 — FAQ'],['.footer','SEC 08 — CONTACT']
@@ -1598,7 +1497,7 @@ function tick(){
     heroMedia.style.opacity=String(1-p*.35);
   }
 
-  /* statement floats */
+  /* general parallax */
   if(!REDUCED)parallax.forEach(el=>{
     const r=el.getBoundingClientRect();
     if(r.bottom<-400||r.top>vh+400)return;
@@ -1621,7 +1520,6 @@ function tick(){
       vid.style.transform=`scale(1.12) translate3d(0,${q*-5}%,0)`}
   });
 
-  stmtStep();
 
   /* marquee */
   if(mqTrack&&!REDUCED){
