@@ -392,6 +392,7 @@ h1,h2,h3{color:var(--fg);overflow-wrap:break-word}
 .frame-media{position:absolute;inset:0;overflow:hidden;transform-origin:50% 40%;will-change:transform,filter;
   background:var(--cream)}
 .frame-media video{width:100%;height:100%;object-fit:cover;transform:scale(1.12);will-change:transform}
+.frame-media img{width:100%;height:100%;object-fit:cover}
 .frame-media::after{content:'';position:absolute;inset:0;
   background:linear-gradient(180deg,rgba(16,12,20,.42) 0%,transparent 32%,rgba(16,12,20,.9) 100%)}
 .frame-body{position:absolute;left:var(--edge);right:var(--edge);bottom:calc(var(--gut) + 32px);z-index:2;
@@ -405,6 +406,17 @@ h1,h2,h3{color:var(--fg);overflow-wrap:break-word}
 .frame-client{font-family:var(--mono);font-size:9.5px;letter-spacing:.11em;text-transform:uppercase;
   text-align:right;flex:none}
 .frame-client b{display:block;color:rgba(244,245,249,.5);font-weight:400;margin-bottom:6px}
+/* Finished artwork dictates its own height. It scrolls in full rather than
+   being cropped to a viewport or shrunk to fit inside one. */
+.frame--artwork{position:relative;height:auto;background:var(--aubergine)}
+.frame--artwork .frame-media{position:relative;inset:auto;will-change:auto}
+.frame--artwork .frame-media img{width:100%;height:auto}
+.frame--artwork .frame-media::after{display:none}
+.frame--artwork .frame-body{position:absolute;left:0;right:0;bottom:0;
+  padding:clamp(28px,3vw,48px) var(--edge);will-change:auto;
+  background:linear-gradient(transparent,rgba(26,13,32,.82));
+  text-shadow:0 2px 12px rgba(0,0,0,.5)}
+.frame--artwork .frame-title{color:var(--cream)}
 @media(max-width:760px){.frame-body{flex-direction:column;align-items:flex-start}.frame-client{text-align:left}}
 
 /* ═══ CASE ═══ */
@@ -979,7 +991,7 @@ h1,h2,h3{color:var(--fg);overflow-wrap:break-word}
       <div class="eyebrow rv"><span>Selected work</span></div>
       <h2 class="split" style="margin-top:20px">Things we made<br>that worked.</h2>
     </div>
-    <div class="work-count rv d2">04 Projects · 2024—2026</div>
+    <div class="work-count rv d2">03 Banners</div>
   </div>
   <div class="work-stack">
     <article class="frame" data-cursor="View">
@@ -987,20 +999,15 @@ h1,h2,h3{color:var(--fg);overflow-wrap:break-word}
       <div class="frame-idx">DP—001</div>
       <div class="frame-body"><div><h3 class="frame-title">Project Title One</h3><div class="frame-sub">Event Campaign · Full production</div></div><div class="frame-client"><b>Client</b>Placeholder Co.</div></div>
     </article>
-    <article class="frame" data-cursor="View">
-      <div class="frame-media"><video src="https://commondatastorage.googleapis.com/gtv-videos-bucket/sample/ForBiggerFun.mp4" muted loop playsinline preload="metadata"></video></div>
+    <article class="frame frame--artwork" data-cursor="View">
+      <div class="frame-media"><img src="https://pub-231d33b88e1a479ab71ef7daf1f2aea9.r2.dev/yet-to-decided/creator.jpg" alt="Creators posing together beneath a tree" width="1440" height="960" loading="lazy" decoding="async"></div>
       <div class="frame-idx">DP—002</div>
       <div class="frame-body"><div><h3 class="frame-title">Project Title Two</h3><div class="frame-sub">Brand Campaign · Strategy &amp; film</div></div><div class="frame-client"><b>Client</b>Placeholder Co.</div></div>
     </article>
-    <article class="frame" data-cursor="View">
-      <div class="frame-media"><video src="https://commondatastorage.googleapis.com/gtv-videos-bucket/sample/ForBiggerMeltdowns.mp4" muted loop playsinline preload="metadata"></video></div>
+    <article class="frame frame--artwork" data-cursor="View">
+      <div class="frame-media"><img src="https://pub-231d33b88e1a479ab71ef7daf1f2aea9.r2.dev/yet-to-decided/meme-network.png" alt="Ducks surrounding a Trojan horse. Memes are narrative Trojan horses: they carry brand messages inside entertainment people choose to consume and share." width="1920" height="1193" loading="lazy" decoding="async"></div>
       <div class="frame-idx">DP—003</div>
       <div class="frame-body"><div><h3 class="frame-title">Project Title Three</h3><div class="frame-sub">Artist Campaign · Social rollout</div></div><div class="frame-client"><b>Client</b>Placeholder Co.</div></div>
-    </article>
-    <article class="frame" data-cursor="View">
-      <div class="frame-media"><video src="https://commondatastorage.googleapis.com/gtv-videos-bucket/sample/SubaruOutbackOnStreetAndDirt.mp4" muted loop playsinline preload="metadata"></video></div>
-      <div class="frame-idx">DP—004</div>
-      <div class="frame-body"><div><h3 class="frame-title">Project Title Four</h3><div class="frame-sub">Event Coverage · Same-day edit</div></div><div class="frame-client"><b>Client</b>Placeholder Co.</div></div>
     </article>
   </div>
 </section>
@@ -1507,6 +1514,7 @@ function tick(){
 
   /* work stack */
   if(!REDUCED)frames.forEach((f,i)=>{
+    if(f.classList.contains('frame--artwork'))return;
     const next=frames[i+1];
     const p=next?1-clamp01(next.getBoundingClientRect().top/vh):0;
     const media=f.querySelector('.frame-media');
