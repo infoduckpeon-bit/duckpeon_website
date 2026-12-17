@@ -68,7 +68,7 @@
   function render(position) {
     cards.forEach((card, index) => {
       // Keep the manual version's surrounding spiral. The scroll timeline
-      // still ends at service six; only the background card positions wrap.
+      // still ends at the final service; only the background card positions wrap.
       const distance = ((index - position + count / 2) % count + count) % count - count / 2;
       const angle = distance * 1.12;
       const x = Math.sin(angle) * radius;

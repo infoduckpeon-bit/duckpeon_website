@@ -51,7 +51,7 @@ const cards = [...html.matchAll(/<article class="helix-card[^>]+>([\s\S]*?)<\/ar
   assert(!content.includes('<button'), 'The scroll branch has no manual card buttons');
   return card;
 });
-assert.equal(cards.length, 6);
+assert.equal(cards.length, 5);
 const section = new Element(), track = new Element(), pin = new Element(), space = new Element(), indexList = new Element(), detail = new Element();
 space.clientWidth = 900; space.clientHeight = 550;
 for (const selector of ['.helix-detail__index', 'h3', '.helix-detail__description', '.helix-detail__tags']) detail.queries[selector] = new Element();
@@ -91,8 +91,8 @@ const checkSelected = index => {
 };
 const travel = () => Number.parseFloat(section.style['--helix-travel']);
 const scroll = y => { to(y); flush(); };
-const cardY = index => sectionTop - window.innerHeight * .65 + index / 5 * (travel() + window.innerHeight * .95);
-assert.equal(indexList.children.length, 6);
+const cardY = index => sectionTop - window.innerHeight * .65 + index / (cards.length - 1) * (travel() + window.innerHeight * .95);
+assert.equal(indexList.children.length, cards.length);
 assert.equal(section.dataset.scrollPhase, 'before');
 checkSelected(0);
 intersection([{ isIntersecting: true }]); flush();
@@ -100,7 +100,7 @@ scroll(sectionTop); checkSelected(1);
 assert.equal(section.dataset.scrollPhase, 'pinned');
 assert(Number(progress.attrs['aria-valuenow']) > 10, 'The actual show must already be advancing when the scene pins');
 assert(Number(cards[0].style.transform.match(/rotateY\(([-\d.]+)deg\)/)[1]) > 10, 'Do not settle the first card at zero rotation on pin entry');
-for (let i = 0; i < 6; i++) { scroll(cardY(i)); checkSelected(i); }
+for (let i = 0; i < cards.length; i++) { scroll(cardY(i)); checkSelected(i); }
 // Rotation must respond throughout each transition, without the old dead zones.
 let lastTransform;
 for (let step = 1.02; step < 1.98; step += .04) {
@@ -111,10 +111,10 @@ for (let step = 1.02; step < 1.98; step += .04) {
 }
 scroll(sectionTop);
 assert(cards.filter(card => Number(card.style.opacity) > .1).length >= 5, 'Preserve the surrounding card arrangement at the first service');
-scroll(sectionTop + travel()); checkSelected(5);
+scroll(sectionTop + travel()); checkSelected(cards.length - 1);
 assert(Number(progress.attrs['aria-valuenow']) < 100, 'Keep the show moving through the release');
 assert.equal(section.dataset.scrollPhase, 'leaving');
-scroll(sectionTop + travel() + 400); checkSelected(5);
+scroll(sectionTop + travel() + 400); checkSelected(cards.length - 1);
 assert(hint.textContent.includes('continue'));
 // The service sequence itself advances during entrance, not just a settling pose.
 scroll(sectionTop - window.innerHeight * .4); checkSelected(0);
@@ -122,13 +122,13 @@ const entrancePose = cards[0].style.transform;
 assert.equal(section.dataset.scrollPhase, 'entering');
 scroll(sectionTop - window.innerHeight * .1); checkSelected(1);
 assert.notEqual(cards[0].style.transform, entrancePose);
-scroll(sectionTop + travel() + window.innerHeight * .1); checkSelected(5);
-const exitPose = cards[5].style.transform;
-scroll(sectionTop + travel() + window.innerHeight * .25); checkSelected(5);
+scroll(sectionTop + travel() + window.innerHeight * .1); checkSelected(cards.length - 1);
+const exitPose = cards[cards.length - 1].style.transform;
+scroll(sectionTop + travel() + window.innerHeight * .25); checkSelected(cards.length - 1);
 assert.equal(section.dataset.scrollPhase, 'leaving');
-assert.notEqual(cards[5].style.transform, exitPose);
+assert.notEqual(cards[cards.length - 1].style.transform, exitPose);
 // Speed remains continuous across both pin boundaries (including rounding).
-for (const [boundary, cardIndex] of [[sectionTop, 0], [sectionTop + travel(), 5]]) {
+for (const [boundary, cardIndex] of [[sectionTop, 0], [sectionTop + travel(), cards.length - 1]]) {
   const poses = [-12, 0, 12].map(offset => {
     scroll(boundary + offset);
     return Number(cards[cardIndex].style.transform.match(/rotateY\(([-\d.]+)deg\)/)[1]);
@@ -143,7 +143,7 @@ assert.equal(section.dataset.scrollPhase, 'before');
 scroll(sectionTop + travel() + window.innerHeight);
 assert.equal(section.dataset.scrollPhase, 'after');
 // Reenter from below, traverse all services in reverse, then release above.
-for (let i = 5; i >= 0; i--) { scroll(cardY(i)); checkSelected(i); }
+for (let i = cards.length - 1; i >= 0; i--) { scroll(cardY(i)); checkSelected(i); }
 scroll(sectionTop - 200); checkSelected(1);
 assert.equal(section.dataset.scrollPhase, 'entering');
 assert(Number(progress.attrs['aria-valuenow']) > 0);
@@ -151,7 +151,7 @@ assert.equal(window.listeners.wheel, undefined, 'The helix must not trap wheel i
 assert.equal(space.listeners.pointerdown, undefined, 'No manual drag controller remains');
 // Native keyboard gestures are translated through the existing page scroll engine.
 scroll(sectionTop);
-assert(space.dispatch('keydown', { key: 'End' }).prevented); flush(); checkSelected(5);
+assert(space.dispatch('keydown', { key: 'End' }).prevented); flush(); checkSelected(cards.length - 1);
 assert.equal(lastScrollRequest, sectionTop + travel() + window.innerHeight * .3);
 space.dispatch('keydown', { key: 'ArrowDown' }); flush();
 assert(lastScrollRequest > sectionTop + travel(), 'Keyboard can exit below the last card');
@@ -202,5 +202,5 @@ for (const [width, height] of [[560, 500], [860, 580], [1260, 880], [1900, 1200]
 }
 assert(previousCardWidth > 700, 'Large displays should no longer hit the old 420px cap');
 console.log('Responsive geometry:', JSON.stringify(scaleResults));
-console.log('PASS: all six services forward/backward, endpoint release, keyboard escape, no wheel/drag trap, visibility suspension, static fallback, resize progress.');
+console.log('PASS: all five services forward/backward, endpoint release, keyboard escape, no wheel/drag trap, visibility suspension, static fallback, resize progress.');
 console.log('These checks cover scroll logic; browser visual verification is separate.');

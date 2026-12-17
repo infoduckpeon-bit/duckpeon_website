@@ -171,22 +171,8 @@ body.hero-art .hdr-right{grid-column:3}
 .hdr-lines i{width:24px}
 .menu-btn:hover .hdr-lines i:first-child{width:14px}
 
-/* ═══ HEADER LEGIBILITY BLUR — content that overlaps goes fuzzy ═══ */
+/* ═══ HEADER POSITIONING ═══ */
 .hdr-social,.hdr-brand,.hdr-right{position:relative}
-.hdr-social::before,.hdr-brand::before,.hdr-right::before{
-  content:'';position:absolute;inset:-4px -10px;z-index:-1;
-  backdrop-filter:blur(10px);
-  -webkit-backdrop-filter:blur(10px);
-  border-radius:100px;pointer-events:none;
-  /* soft mask — content passing under fades into blur rather than hitting a hard edge */
-  mask-image:radial-gradient(ellipse at center,#000 40%,transparent 90%);
-  -webkit-mask-image:radial-gradient(ellipse at center,#000 40%,transparent 90%);
-}
-/* the brand region needs the blur to be visible even before it fades in */
-.hdr-brand::before{opacity:1}
-/* stronger on the social row since it's long horizontally */
-.hdr-social::before{inset:-8px -16px}
-
 @media(max-width:760px){.hdr-social a:nth-child(n+3){display:none}}
 
 /* ═══ MENU ═══ */
@@ -448,7 +434,7 @@ h1,h2,h3{color:var(--fg);overflow-wrap:break-word}
    a few bridges between them. Deliberately NOT hub-and-spoke:
    no node dominates, and the centre carries no special weight.
    ═══════════════════════════════════════════════════════════ */
-.net.rv,.prop.rv{opacity:1;transform:none;transition:none}
+.net.rv{opacity:1;transform:none;transition:none}
 .net{padding-top:clamp(100px,13vw,180px);padding-bottom:clamp(100px,13vw,180px)}
 .net-grid{display:grid;grid-template-columns:0.62fr 1.38fr;gap:clamp(28px,3.6vw,54px);align-items:center}
 .net-lead{font-size:clamp(26px,3.3vw,46px);font-weight:500;letter-spacing:-.04em;
@@ -522,109 +508,6 @@ h1,h2,h3{color:var(--fg);overflow-wrap:break-word}
   .net-tag.hide-s{display:none}
   .net-primary b{font-size:clamp(40px,12vw,58px)}
   .net-sub b{font-size:17px}
-}
-
-/* ═══════════════════════════════════════════════════════════
-   PROPAGATION — one idea moving through 48 hours.
-   Grammar: TIME. Horizontal, sequential, accelerating. Stages
-   are joined by branch paths so each visibly descends from the
-   one before rather than reading as separate measurements.
-   ═══════════════════════════════════════════════════════════ */
-.prop{padding-top:clamp(100px,13vw,180px);padding-bottom:clamp(100px,13vw,180px)}
-.prop-head{display:flex;align-items:flex-end;justify-content:space-between;gap:30px;flex-wrap:wrap}
-.prop-lead{font-size:clamp(26px,3.5vw,50px);font-weight:500;letter-spacing:-.04em;
-  line-height:1.06;margin:24px 0 0;max-width:17ch;color:var(--purple)}
-.prop-lead .ser{color:var(--ac)}
-.prop-note{color:var(--mu);font-size:14px;line-height:1.6;max-width:34ch}
-
-/* ── Amplification stages ──────────────────────────────────────
-   Not a diagram of spread: the asset itself repeating. One word,
-   restated more times and more densely at each stage, until the
-   type outgrows its own frame. Mass and scale carry the story. */
-.prop-track{margin-top:clamp(44px,5.6vw,74px);
-  display:grid;grid-template-columns:repeat(5,1fr);
-  gap:0;align-items:stretch;border-top:1px solid var(--ln)}
-/* no dividing rules: the echo has to cross stage boundaries for the field
-   to read as one spreading idea rather than five separate charts */
-.stg{position:relative;padding:18px clamp(6px,1vw,14px) 0;min-height:clamp(200px,24vw,330px);
-  display:flex;flex-direction:column}
-/* later stages stack above earlier ones so the saturation reads on top */
-.stg:nth-child(1){z-index:1}.stg:nth-child(2){z-index:2}.stg:nth-child(3){z-index:3}
-.stg:nth-child(4){z-index:4}.stg:nth-child(5){z-index:5}
-/* a single tick under each label keeps the timeline structure legible */
-.stg::before{content:'';position:absolute;left:0;top:0;width:1px;height:26px;
-  background:var(--ln);transform:scaleY(0);transform-origin:top;
-  transition:transform .5s var(--ease)}
-.prop.in .stg::before{transform:scaleY(1)}
-.stg:first-child::before{display:none}
-.stg-time{font-family:var(--mono);font-size:11px;letter-spacing:.14em;color:var(--purple);
-  opacity:0;transform:translateY(7px);
-  transition:opacity .7s var(--ease),transform .7s var(--ease)}
-.prop.in .stg-time{opacity:1;transform:none}
-.stg-name{font-family:var(--mono);font-size:8.5px;letter-spacing:.12em;text-transform:uppercase;
-  color:var(--mu);margin-top:5px;opacity:0;transition:opacity .7s var(--ease)}
-.prop.in .stg-name{opacity:.85}
-.stg-count{font-family:var(--mono);font-size:8.5px;letter-spacing:.11em;text-transform:uppercase;
-  color:var(--mu);margin-top:auto;padding-top:14px;opacity:0;
-  transition:opacity .7s var(--ease)}
-.prop.in .stg-count{opacity:.7}
-.stg:last-child .stg-count{color:var(--ac)}
-
-/* the amplifying field */
-.stg-field{position:relative;flex:1;margin-top:16px;overflow:visible}
-.stg-field b{position:absolute;left:0;top:50%;
-  font-family:var(--display);font-weight:700;letter-spacing:-.045em;
-  font-size:var(--fs);line-height:.82;color:var(--purple);
-  white-space:nowrap;text-transform:uppercase;
-  transform:translate(var(--tx),calc(-50% + var(--ty))) rotate(var(--rot)) scale(.84);
-  opacity:0;transition:opacity .75s var(--ease),transform .95s var(--ease)}
-.prop.in .stg-field b{opacity:var(--op);
-  transform:translate(var(--tx),calc(-50% + var(--ty))) rotate(var(--rot)) scale(1)}
-/* pink marks the copies actively carrying the idea; its share climbs */
-.stg-field b.on{color:var(--ac)}
-/* overlap darkens where repetitions stack, so density reads as pressure */
-.stg-field b.mul{mix-blend-mode:multiply}
-
-@media(max-width:860px){
-  .prop-track{grid-template-columns:1fr;border-top:0}
-  .stg{min-height:0;padding:16px 0;border-top:1px solid var(--ln);
-    display:grid;grid-template-columns:62px 1fr;column-gap:14px;align-items:start}
-  .stg-time{grid-column:1;grid-row:1}
-  .stg-name{grid-column:1;grid-row:2;margin-top:3px}
-  .stg-count{grid-column:1;grid-row:3;margin-top:6px;padding-top:0}
-  .stg-field{grid-column:2;grid-row:1 / span 3;margin-top:0;
-    min-height:clamp(78px,23vw,124px);overflow:hidden}
-  /* vw type collapses at phone widths, so each stage gets an explicit size */
-  .stg-field b{font-size:var(--fsm);left:50%;
-    transform:translate(calc(-50% + var(--tx)),calc(-50% + var(--ty))) rotate(var(--rot)) scale(.84)}
-  .prop.in .stg-field b{
-    transform:translate(calc(-50% + var(--tx)),calc(-50% + var(--ty))) rotate(var(--rot)) scale(1)}
-}
-
-/* terminal outcome — 12M resolves out of the peak column on the RIGHT,
-   deliberately mirroring Network Scale's lower-LEFT 200+ so the two
-   sections do not close on the same composition. */
-.prop-out{margin-top:clamp(26px,3vw,44px);display:flex;justify-content:flex-end}
-/* flex-basis + shrink:0 stop the block collapsing to its narrowest child;
-   without it the box sizes to the label and the figure overflows it */
-.prop-out-main{position:relative;text-align:right;
-  flex:0 1 auto;min-width:min(46%,440px);max-width:min(62%,620px);
-  padding-top:clamp(16px,2vw,26px);border-top:1px solid var(--ln)}
-.prop-out b{display:block;font-size:clamp(52px,8.4vw,124px);font-weight:600;letter-spacing:-.055em;
-  line-height:.86;font-variant-numeric:tabular-nums;color:var(--pink)}
-/* the label sits inline with the figure rather than stacked beneath it */
-.prop-out span{display:block;margin-top:10px;font-family:var(--mono);font-size:10px;
-  letter-spacing:.14em;text-transform:uppercase;color:var(--mu)}
-.prop-out em{display:block;font-family:var(--serif);font-style:italic;font-weight:400;
-  font-size:clamp(15px,1.5vw,21px);color:var(--purple);margin-bottom:10px;letter-spacing:-.01em}
-.prop-out-main{opacity:0;transform:translateY(18px);
-  transition:opacity .9s var(--ease),transform .9s var(--ease)}
-.prop.in .prop-out-main{opacity:1;transform:none;transition-delay:1.7s}
-
-@media(max-width:860px){
-  .prop-out{justify-content:flex-start}
-  .prop-out-main{max-width:100%;text-align:left}
-  .prop-out b{font-size:clamp(52px,15vw,92px)}
 }
 
 /* ═══ SERVICES ═══ */
@@ -842,15 +725,9 @@ h1,h2,h3{color:var(--fg);overflow-wrap:break-word}
   .loader,.cursor{display:none}
   /* network + amplification resolve to their finished state */
   .net-svg .lnk{stroke-dashoffset:0!important}
-  .net-svg .nd,.net-tag,.net-sub,.prop-out-main,
-  .stg-time,.stg-name,.stg-count{opacity:1!important;transform:none!important}
+  .net-svg .nd,.net-tag,.net-sub{opacity:1!important;transform:none!important}
   .net-svg .nd{opacity:.42!important}
   .net-svg .lnk.bridge{opacity:.42!important}
-  .stg-name{opacity:.85!important}
-  .stg-count{opacity:.7!important}
-  /* type resolves to its stacked opacity so the mass still grows without motion */
-  .stg-field b{opacity:var(--op)!important;
-    transform:translate(var(--tx),calc(-50% + var(--ty))) rotate(var(--rot)) scale(1)!important}
   .hdr-brand{opacity:1!important}
   .logo-glow{animation:none;filter:drop-shadow(0 0 8px rgba(226,99,140,.5))}
 }
@@ -986,28 +863,21 @@ h1,h2,h3{color:var(--fg);overflow-wrap:break-word}
 <!-- WORK -->
 <section class="work" id="work"
   data-bg="244,237,226" data-fg="31,21,24" data-mu="107,90,82" data-ln="107,90,82" data-lna=".18" data-ac="226,99,140">
-  <div class="work-head">
-    <div>
-      <div class="eyebrow rv"><span>Selected work</span></div>
-      <h2 class="split" style="margin-top:20px">Things we made<br>that worked.</h2>
-    </div>
-    <div class="work-count rv d2">03 Banners</div>
-  </div>
   <div class="work-stack">
     <article class="frame" data-cursor="View">
       <div class="frame-media"><video src="https://commondatastorage.googleapis.com/gtv-videos-bucket/sample/ForBiggerBlazes.mp4" muted loop playsinline preload="metadata"></video></div>
       <div class="frame-idx">DP—001</div>
-      <div class="frame-body"><div><h3 class="frame-title">Project Title One</h3><div class="frame-sub">Event Campaign · Full production</div></div><div class="frame-client"><b>Client</b>Placeholder Co.</div></div>
+      <div class="frame-body"><div><h3 class="frame-title">Content Studio</h3><div class="frame-sub">Event Campaign · Full production</div></div><div class="frame-client"><b>Client</b>Placeholder Co.</div></div>
     </article>
     <article class="frame frame--artwork" data-cursor="View">
       <div class="frame-media"><img src="https://pub-231d33b88e1a479ab71ef7daf1f2aea9.r2.dev/yet-to-decided/creator.jpg" alt="Creators posing together beneath a tree" width="1440" height="960" loading="lazy" decoding="async"></div>
       <div class="frame-idx">DP—002</div>
-      <div class="frame-body"><div><h3 class="frame-title">Project Title Two</h3><div class="frame-sub">Brand Campaign · Strategy &amp; film</div></div><div class="frame-client"><b>Client</b>Placeholder Co.</div></div>
+      <div class="frame-body"><div><h3 class="frame-title">Creator Network</h3><div class="frame-sub">Brand Campaign · Strategy &amp; film</div></div><div class="frame-client"><b>Client</b>Placeholder Co.</div></div>
     </article>
     <article class="frame frame--artwork" data-cursor="View">
       <div class="frame-media"><img src="https://pub-231d33b88e1a479ab71ef7daf1f2aea9.r2.dev/yet-to-decided/meme-network.png" alt="Ducks surrounding a Trojan horse. Memes are narrative Trojan horses: they carry brand messages inside entertainment people choose to consume and share." width="1920" height="1193" loading="lazy" decoding="async"></div>
       <div class="frame-idx">DP—003</div>
-      <div class="frame-body"><div><h3 class="frame-title">Project Title Three</h3><div class="frame-sub">Artist Campaign · Social rollout</div></div><div class="frame-client"><b>Client</b>Placeholder Co.</div></div>
+      <div class="frame-body"><div><h3 class="frame-title">Meme Network</h3><div class="frame-sub">Artist Campaign · Social rollout</div></div><div class="frame-client"><b>Client</b>Placeholder Co.</div></div>
     </article>
   </div>
 </section>
@@ -1038,7 +908,7 @@ h1,h2,h3{color:var(--fg);overflow-wrap:break-word}
 <section class="services services--helix" id="services" aria-labelledby="services-heading" data-bg="244,237,226" data-fg="31,21,24" data-mu="107,90,82" data-ln="107,90,82" data-lna=".18" data-ac="98,35,114">
   <div class="helix-heading">
     <div>
-      <div class="eyebrow"><span>Capabilities / 01—06</span></div>
+      <div class="eyebrow"><span>Capabilities / 01—05</span></div>
       <h2 class="services-h" id="services-heading">what we do<span>.</span></h2>
     </div>
     <p class="helix-heading__note">From the first idea<br>to the whole internet.</p>
@@ -1048,7 +918,7 @@ h1,h2,h3{color:var(--fg);overflow-wrap:break-word}
   <div class="helix-layout">
     <div class="helix-sidebar">
       <div class="helix-detail" id="helix-detail" aria-live="polite" aria-atomic="true">
-        <p class="helix-detail__index">01 / 06</p>
+        <p class="helix-detail__index">01 / 05</p>
         <h3>Creative Studio</h3>
         <p class="helix-detail__description">Campaign ideation, scriptwriting, and short-form content production. OVC/TVC in a lightweight, cinematic Duckpeon style. Editing, colour grading, and motion graphics.</p>
         <ul class="helix-detail__tags"></ul>
@@ -1056,7 +926,7 @@ h1,h2,h3{color:var(--fg);overflow-wrap:break-word}
       <ol class="helix-index" aria-label="Services"></ol>
     </div>
     <div class="helix-showcase">
-      <div class="helix-space" id="helix-space" tabindex="0" aria-label="Explore our six services" aria-describedby="helix-hint">
+      <div class="helix-space" id="helix-space" tabindex="0" aria-label="Explore our five services" aria-describedby="helix-hint">
         <svg class="helix-filament" viewBox="0 0 240 800" aria-hidden="true">
           <path d="M120 -40 C290 50 -50 140 120 230 S290 410 120 500 S-50 680 120 770 S290 950 120 1040"/>
           <path d="M120 -40 C-50 50 290 140 120 230 S-50 410 120 500 S290 680 120 770 S-50 950 120 1040"/>
@@ -1084,20 +954,9 @@ h1,h2,h3{color:var(--fg);overflow-wrap:break-word}
             <ul><li>Commercials</li><li>Event Coverage</li><li>Product Photography</li></ul>
           </div>
         </article>
-        <article class="helix-card helix-card--creators" data-service="2">
+        <article class="helix-card helix-card--social" data-service="2">
           <div class="helix-card__face">
             <span class="helix-card__top"><span>DUCKPEON / SERVICES</span><span>03</span></span>
-            <span class="helix-card__art"><img src="asset/why_choose_us/Slide%204_3%20-%202.png" alt="" loading="lazy" decoding="async" draggable="false"></span>
-            <span class="helix-card__bottom"><span class="helix-card__name">Creator Network</span></span>
-          </div>
-          <div class="helix-card__info">
-            <p>200+ micro, mid, and macro creators. Creator matchmaking and trend-driven activations. Brand storytelling shaped around relatable voices and internet culture.</p>
-            <ul><li>Creator Casting</li><li>Partnerships</li><li>Trend Activation</li></ul>
-          </div>
-        </article>
-        <article class="helix-card helix-card--social" data-service="3">
-          <div class="helix-card__face">
-            <span class="helix-card__top"><span>DUCKPEON / SERVICES</span><span>04</span></span>
             <span class="helix-card__art"><img src="https://pub-231d33b88e1a479ab71ef7daf1f2aea9.r2.dev/what-we-do/social-media-mangement.png" alt="" loading="lazy" decoding="async" draggable="false"></span>
             <span class="helix-card__bottom"><span class="helix-card__name">Social Media Management</span></span>
           </div>
@@ -1106,9 +965,9 @@ h1,h2,h3{color:var(--fg);overflow-wrap:break-word}
             <ul><li>Strategy</li><li>Content Calendar</li><li>Performance Reporting</li></ul>
           </div>
         </article>
-        <article class="helix-card helix-card--events" data-service="4">
+        <article class="helix-card helix-card--events" data-service="3">
           <div class="helix-card__face">
-            <span class="helix-card__top"><span>DUCKPEON / SERVICES</span><span>05</span></span>
+            <span class="helix-card__top"><span>DUCKPEON / SERVICES</span><span>04</span></span>
             <span class="helix-card__art"><span class="helix-poster" aria-hidden="true"><span>LIVE / LOUD / TOGETHER</span><strong>MAKE<br>SOME<br>NOISE.</strong><span>FROM THE FIRST IDEA TO THE FINAL ENCORE</span></span></span>
             <span class="helix-card__bottom"><span class="helix-card__name">Event & Campaign Execution</span></span>
           </div>
@@ -1117,9 +976,9 @@ h1,h2,h3{color:var(--fg);overflow-wrap:break-word}
             <ul><li>Event Production</li><li>Launch Campaigns</li><li>Coverage</li></ul>
           </div>
         </article>
-        <article class="helix-card helix-card--editing" data-service="5">
+        <article class="helix-card helix-card--editing" data-service="4">
           <div class="helix-card__face">
-            <span class="helix-card__top"><span>DUCKPEON / SERVICES</span><span>06</span></span>
+            <span class="helix-card__top"><span>DUCKPEON / SERVICES</span><span>05</span></span>
             <span class="helix-card__art"><img src="https://pub-231d33b88e1a479ab71ef7daf1f2aea9.r2.dev/what-we-do/young-thug-2-v1.png" alt="" loading="lazy" decoding="async" draggable="false"></span>
             <span class="helix-card__bottom"><span class="helix-card__name">Editing &amp; Design</span></span>
           </div>
@@ -1133,7 +992,7 @@ h1,h2,h3{color:var(--fg);overflow-wrap:break-word}
       <div class="helix-scroll-status">
         <p id="helix-hint">Scroll to explore <span aria-hidden="true">↓</span></p>
         <div class="helix-progress" role="progressbar" aria-label="Service showcase progress" aria-valuemin="0" aria-valuemax="100" aria-valuenow="0"><span></span></div>
-        <span class="helix-position" aria-hidden="true">01 / 06</span>
+        <span class="helix-position" aria-hidden="true">01 / 05</span>
       </div>
     </div>
   </div>
@@ -1181,30 +1040,7 @@ h1,h2,h3{color:var(--fg);overflow-wrap:break-word}
   </div>
 </section>
 
-<!-- MEME NETWORK PERFORMANCE -->
-<section class="prop rv" id="meme" data-bg="244,237,226" data-fg="31,21,24" data-mu="107,90,82" data-ln="107,90,82" data-lna=".2" data-ac="226,99,140">
-  <div class="prop-head">
-    <div>
-      <div class="eyebrow rv"><span>Meme amplification</span></div>
-      <h2 class="prop-lead split">How an idea <span class="ser">travels</span> in 48 hours.</h2>
-    </div>
-    <p class="prop-note rv d1">One piece of content, seeded through culture-first communities and amplified by the network — from origin to peak.</p>
-  </div>
 
-  <!-- Propagation drawn as one SVG: branch paths carry each stage out of
-       the previous one, and dot density accelerates rather than counting up. -->
-  <!-- Five states of one asset: the word repeats and thickens as it spreads.
-       Repetitions are generated so mass can scale with the stage. -->
-  <div class="prop-track" id="prop-track"></div>
-
-  <div class="prop-out">
-    <div class="prop-out-main">
-      <em>&mdash; and it lands here.</em>
-      <b data-count="12" data-suffix="M">0M</b>
-      <span>Impressions at peak</span>
-    </div>
-  </div>
-</section>
 
 
 </div>
@@ -1595,7 +1431,7 @@ function scramble(el,text){
     el.textContent=text.split('').map((c,i)=>i<f?c:(c===' '?' ':chars[Math.floor(Math.random()*chars.length)])).join('');
     f+=1.4;if(f>=text.length){clearInterval(el._sc);el.textContent=text}},24)}
 
-/* ═══ CREATOR NETWORK + MEME PROPAGATION ═══
+/* ═══ CREATOR NETWORK ═══
    Both build their geometry once at parse time and animate purely via
    CSS transitions triggered by the shared IntersectionObserver below.
    Neither reads scroll position nor touches the RAF loop. */
@@ -1738,77 +1574,6 @@ const mk=(t,a)=>{const e=document.createElementNS(SVGNS,t);
   const narrow=matchMedia('(max-width:900px)').matches;
   if(sa){sa.style.left='0';sa.style.top=narrow?'-9%':'0'}
   if(sb){sb.style.right='0';sb.style.bottom=narrow?'-9%':'0';sb.style.textAlign='right'}
-})();
-
-/* ---- Meme amplification: the asset repeating itself ----
-   No network graph. The campaign's own word is set once at 00H and
-   restated more times, larger and tighter, at each stage until the
-   type outgrows its column. Repetition IS the propagation, so the
-   picture is the medium the meme actually travels in.
-   Layout is deterministic: every offset comes from a seeded sequence. */
-(function(){
-  const track=document.getElementById('prop-track');
-  if(!track)return;
-  const WORD='ONE';
-  /* n    copies drawn — mass climbs steeply toward the peak
-     fs   type size in vw, so the word physically grows
-     lit  share set in pink (actively carrying the idea)
-     sx   horizontal scatter, sy vertical, rot max tilt */
-  const stages=[
-    {t:'00H',n:'Origin',       c:'1 asset',    k:1,  fs:1.15,fsm:15,lit:0,   sx:0,  sy:0,  rot:0},
-    {t:'06H',n:'First pickup', c:'4 pages',    k:4,  fs:1.55,fsm:19,lit:.28, sx:58, sy:40, rot:4},
-    {t:'18H',n:'Spread',       c:'40+ pages',  k:10, fs:2.1, fsm:24,lit:.45, sx:104,sy:70, rot:6},
-    {t:'32H',n:'Trend',        c:'140+ pages', k:20, fs:2.8, fsm:30,lit:.62, sx:140,sy:98, rot:8},
-    {t:'48H',n:'Peak',         c:'200+ pages', k:34, fs:3.7, fsm:38,lit:.82, sx:186,sy:126,rot:10}
-  ];
-  let _s=90210;
-  const rnd=()=>{_s=(_s*1103515245+12345)&0x7fffffff;return _s/0x7fffffff};
-
-  stages.forEach((st,si)=>{
-    const col=document.createElement('div');
-    col.className='stg';
-    const t0=si*380;                      // stages resolve in time order
-
-    const time=document.createElement('div');
-    time.className='stg-time';time.textContent=st.t;
-    time.style.transitionDelay=t0+'ms';
-
-    const name=document.createElement('div');
-    name.className='stg-name';name.textContent=st.n;
-    name.style.transitionDelay=(t0+70)+'ms';
-
-    const field=document.createElement('div');
-    field.className='stg-field';
-
-    for(let i=0;i<st.k;i++){
-      const b=document.createElement('b');
-      b.textContent=WORD;
-      const p=st.k===1?0:i/(st.k-1);
-      const lit=i<Math.round(st.k*st.lit);
-      b.className=(lit?'on ':'')+(i?'mul':'');
-      b.style.setProperty('--fs',st.fs+'vw');
-      b.style.setProperty('--fsm',st.fsm+'px');
-      /* later stages lean left so the field spreads back across the
-         composition rather than piling against the right edge */
-      const bias=si>=3?-0.22:0;
-      b.style.setProperty('--tx',(((rnd()-.5)+bias)*st.sx).toFixed(1)+'%');
-      b.style.setProperty('--ty',((rnd()-.5)*st.sy).toFixed(1)+'px');
-      b.style.setProperty('--rot',((rnd()-.5)*st.rot).toFixed(1)+'deg');
-      /* later copies sit lighter so stacking reads as texture, not mud */
-      b.style.setProperty('--op',(si===0?1:(lit?.5:.2)-p*.06).toFixed(2));
-      /* copies land in sequence within the stage: pickup, then multiply */
-      b.style.transitionDelay=(t0+120+i*(st.k>20?26:60))+'ms';
-      field.appendChild(b);
-    }
-
-    const count=document.createElement('div');
-    count.className='stg-count';
-    count.textContent=st.c+(si===4?' · 6.2% engagement':'');
-    count.style.transitionDelay=(t0+150)+'ms';
-
-    col.append(time,name,field,count);
-    track.appendChild(col);
-  });
 })();
 
 /* ═══ CLIENT BELT ═══
