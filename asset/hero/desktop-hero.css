@@ -26,8 +26,7 @@
   .hero-media {
     inset: var(--hero-frame);
     height: auto;
-    border: 3px solid #47463e;
-    border-bottom: 0;
+    border: 0;
     transform: none !important;
     opacity: 1 !important;
   }
@@ -35,9 +34,12 @@
   .hero-media img,
   .ready .hero-media img {
     position: absolute;
-    inset: 0;
-    width: 100%;
-    height: 100%;
+    /* Crop the PNG's baked-in cream edge before the shading overlay can
+       darken it into an inner border. The outer CSS frame stays unchanged. */
+    inset: -1%;
+    width: 102%;
+    height: 102%;
+    max-width: none;
     object-fit: cover;
     /* Favor the lower part of the source on wide displays so the central
        ducks stay above the lettering as more of the sky is cropped. */
