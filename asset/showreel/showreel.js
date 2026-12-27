@@ -32,6 +32,8 @@
 
   function restoreInline() {
     if (!expanded) return;
+    video.muted = true;
+    video.defaultMuted = true;
     expanded = false;
     slot.append(frame);
     closeButton.hidden = true;
@@ -61,13 +63,18 @@
     dialog.showModal();
     closeButton.focus();
     updateLabel();
+    // Start audible playback during the click/keypress, before fullscreen can
+    // consume the browser's transient user activation.
+    video.defaultMuted = false;
+    video.muted = false;
+    video.volume = 1;
+    video.play().catch(() => announce('Click the film to play.'));
     // The full-viewport dialog also works if browser fullscreen is unavailable.
     if (frame.requestFullscreen) {
       frame.requestFullscreen().then(() => {
         if (!expanded && document.fullscreenElement === frame) document.exitFullscreen().catch(() => {});
       }).catch(() => {});
     }
-    video.play().catch(() => announce('Click the film to play.'));
   }
 
   closeButton.addEventListener('click', closeFullscreen);

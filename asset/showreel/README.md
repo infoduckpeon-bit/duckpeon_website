@@ -7,7 +7,7 @@ It retains `id="studio"` for existing navigation and sits before the client logo
 
 Set `data-src` on `.showreel__video` in the HTML to the public HTTPS MP4 object
 URL. The empty value shows the poster and makes no video request.
-`showreel-poster.jpg` is a frame extracted at 2 seconds from the uploaded film.
+`showreel-poster.jpg` retains the preview frame extracted at 2 seconds from v1.
 Do not add storage credentials to the page.
 
 For test uploads, Cloudflare R2 provides a Public Development URL. For launch,
@@ -28,9 +28,10 @@ https://developers.cloudflare.com/r2/buckets/public-buckets/
   to open fullscreen. The cross button or Escape returns to the same page position.
 - Fullscreen uses the same video and playback position, with a full-viewport
   dialog fallback. Click the expanded film or press Enter/Space to pause/resume.
+- Opening fullscreen enables audio; closing it or pressing Escape mutes the
+  inline preview again. The same behavior applies to the dialog fallback.
 - Leaving the viewport or hiding the tab pauses playback. A manual pause persists.
 - Reduced motion shows the frame at full size and leaves playback to the visitor.
 
-The preview uses the uploaded `showreel-v1.mp4` on the public R2 development URL.
-Replace this with the production media domain before launch. Review the film and
-transition before merging `feature/showreel` into `main`.
+The preview uses the uploaded `showreel-v2.mp4`, with audio, on the public R2
+development URL. Replace this with the production media domain before launch.
