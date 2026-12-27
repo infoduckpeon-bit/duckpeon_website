@@ -6,7 +6,7 @@
 <title>Duckpeon — Creator-Led Agency</title>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Archivo:ital,wdth,wght@0,62..125,100..900;1,62..125,100..900&family=Inter+Tight:wght@400..900&family=Instrument+Serif:ital@0;1&family=Martian+Mono:wght@300;400;600&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Archivo:ital,wdth,wght@0,62..125,100..900;1,62..125,100..900&family=Inter+Tight:wght@400..900&family=Instrument+Serif:ital@0;1&family=Martian+Mono:wght@300;400;600&family=DM+Sans:wght@400&family=IBM+Plex+Mono:wght@400;500&display=swap" rel="stylesheet">
 <style>
 :root{
   --purple:#622372;--purple-deep:#2a1030;
@@ -748,6 +748,7 @@ h1,h2,h3{color:var(--fg);overflow-wrap:break-word}
 <link rel="stylesheet" href="asset/services/service-helix.css">
 <link rel="stylesheet" href="asset/showreel/showreel.css">
 <link rel="stylesheet" href="asset/banners/banner-crossfade.css">
+<link rel="stylesheet" href="asset/origin/origin.css">
 <script src="asset/showreel/showreel.js?v=2-audio-2" defer></script>
 <script src="asset/services/service-helix.js" defer></script>
 </head>
@@ -1117,6 +1118,23 @@ h1,h2,h3{color:var(--fg);overflow-wrap:break-word}
   </div>
 </section>
 
+<!-- ORIGIN: founder story before FAQ. Image is local until the R2 upload is supplied. -->
+<section class="origin" id="our-story" aria-labelledby="origin-heading" data-bg="246,241,231" data-fg="52,49,47" data-mu="144,117,143" data-ln="88,34,99" data-lna=".2" data-ac="88,34,99">
+  <figure class="origin-photo">
+    <img src="asset/origin/founders-december-2023.jpg" width="1600" height="1066" alt="Duckpeon founders Rawan and Zakwan beside a whiteboard, photographed in black and white." loading="lazy" decoding="async">
+    <figcaption>Rawan &amp; Zakwan<span>Founders, Duckpeon</span></figcaption>
+  </figure>
+  <div class="origin-note">
+    <h2 class="origin-title" id="origin-heading">The Origin Story</h2>
+    <p class="origin-date"><time datetime="2023-12">December 2023</time></p>
+    <div class="origin-story">
+      <p>Duckpeon began in December 2023.</p>
+      <p>During one of their regular hangouts, founders Rawan and Zakwan made a decision that would change their lives.</p>
+      <p>In a reflective conversation, they came up with a formula to transform the future marketing landscape of Bangladesh, and set out to bridge the gap between traditional branding and Gen Z-driven digital innovation.</p>
+    </div>
+  </div>
+</section>
+
 <!-- FAQ -->
 <section class="faq" id="faq" data-bg="255,255,255" data-fg="31,21,24" data-mu="107,90,82" data-ln="107,90,82" data-lna=".18" data-ac="226,99,140">
   <div class="eyebrow rv"><span>Popular queries</span></div>
@@ -1311,7 +1329,8 @@ const LABELS=[
   ['.hero','SEC 01 — INDEX'],['.showreel','SEC 02 — SHOWREEL'],
   ['.work','SEC 03 — WORK'],['.case','SEC 04 — CASE'],
   ['.services','SEC 05 — SERVICES'],['.bento','SEC 06 — WHY US'],
-  ['.faq','SEC 07 — FAQ'],['.footer','SEC 08 — CONTACT']
+  ['.origin','SEC 07 — OUR STORY'],
+  ['.faq','SEC 08 — FAQ'],['.footer','SEC 09 — CONTACT']
 ].map(([s,t])=>({el:document.querySelector(s),t})).filter(o=>o.el);
 
 let cBg=[42,16,48],cFg=[244,245,249],cMu=[178,166,186],cLn=[244,245,249],cAc=[246,161,189],cLna=.15;
