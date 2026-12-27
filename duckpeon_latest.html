@@ -747,6 +747,7 @@ h1,h2,h3{color:var(--fg);overflow-wrap:break-word}
 <link rel="stylesheet" href="asset/why_choose_us/why-choose.css">
 <link rel="stylesheet" href="asset/services/service-helix.css">
 <link rel="stylesheet" href="asset/showreel/showreel.css">
+<link rel="stylesheet" href="asset/banners/banner-crossfade.css">
 <script src="asset/showreel/showreel.js?v=2-audio-2" defer></script>
 <script src="asset/services/service-helix.js" defer></script>
 </head>
@@ -857,7 +858,7 @@ h1,h2,h3{color:var(--fg);overflow-wrap:break-word}
 <!-- WORK -->
 <section class="work" id="work"
   data-bg="244,237,226" data-fg="31,21,24" data-mu="107,90,82" data-ln="107,90,82" data-lna=".18" data-ac="226,99,140">
-  <div class="work-stack">
+  <div class="work-stack work-stack--crossfade">
     <article class="frame" data-cursor="View">
       <div class="frame-media"><video src="https://commondatastorage.googleapis.com/gtv-videos-bucket/sample/ForBiggerBlazes.mp4" muted loop playsinline preload="metadata"></video></div>
       <div class="frame-idx">DP—001</div>
@@ -1346,6 +1347,7 @@ function tick(){
 
   /* work stack */
   if(!REDUCED)frames.forEach((f,i)=>{
+    if(f.closest('.work-stack--crossfade'))return;
     if(f.classList.contains('frame--artwork'))return;
     const next=frames[i+1];
     const p=next?1-clamp01(next.getBoundingClientRect().top/vh):0;

@@ -1,0 +1,57 @@
+/* Actual outgoing artwork remains beneath the transparent edge of the next
+   banner. No colored seam, duplicate images, blur, or resampling of the art. */
+.work-stack--crossfade {
+  --banner-overlap: clamp(32px, 3.5vw, 64px);
+  isolation: isolate;
+}
+
+/* All banners travel together so the same image edges stay in registration. */
+.work-stack--crossfade > .frame { position: relative; top: auto; }
+.work-stack--crossfade > .frame + .frame {
+  margin-top: calc(-1 * var(--banner-overlap));
+  -webkit-mask-image: linear-gradient(to bottom, transparent 0,
+    rgb(0 0 0 / .12) calc(var(--banner-overlap) * .2),
+    rgb(0 0 0 / .5) calc(var(--banner-overlap) * .5),
+    rgb(0 0 0 / .88) calc(var(--banner-overlap) * .8),
+    #000 var(--banner-overlap));
+  mask-image: linear-gradient(to bottom, transparent 0,
+    rgb(0 0 0 / .12) calc(var(--banner-overlap) * .2),
+    rgb(0 0 0 / .5) calc(var(--banner-overlap) * .5),
+    rgb(0 0 0 / .88) calc(var(--banner-overlap) * .8),
+    #000 var(--banner-overlap));
+}
+
+/* Keep outgoing captions above the overlap, away from both blended images. */
+.work-stack--crossfade > .frame:not(:last-child) .frame-body {
+  left: 0;
+  right: 0;
+  bottom: var(--banner-overlap);
+  padding: clamp(28px, 3vw, 48px) var(--edge);
+  background: none;
+  text-shadow: 0 2px 12px rgb(0 0 0 / .7);
+}
+
+/* A local caption scrim dissolves before the seam; the actual image colors
+   remain visible where the next photo fades in. */
+.work-stack--crossfade > .frame:not(:last-child)::after {
+  content: '';
+  position: absolute;
+  inset: auto 0 0;
+  height: calc(var(--banner-overlap) + clamp(180px, 15vw, 260px));
+  pointer-events: none;
+  z-index: 1;
+  background: linear-gradient(to bottom,
+    rgb(26 13 32 / 0),
+    rgb(26 13 32 / .62) 40%,
+    rgb(26 13 32 / 0) 100%);
+}
+.work-stack--crossfade > .frame:first-child .frame-media::after {
+  background: linear-gradient(to bottom, rgb(16 12 20 / .35), transparent 36%);
+}
+.work-stack--crossfade > .frame + .frame .frame-idx {
+  top: calc(var(--banner-overlap) + 24px);
+}
+
+@supports not (mask-image: linear-gradient(transparent, #000)) {
+  .work-stack--crossfade > .frame + .frame { margin-top: 0; }
+}
