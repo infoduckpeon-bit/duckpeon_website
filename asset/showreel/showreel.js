@@ -163,12 +163,6 @@
       section.style.setProperty('--reel-ratio', String(video.videoWidth / video.videoHeight));
       requestRender();
     }
-    if (Number.isFinite(video.duration)) {
-      const seconds = Math.ceil(video.duration);
-      const duration = section.querySelector('.showreel__duration');
-      duration.textContent = `${String(Math.floor(seconds / 60)).padStart(2, '0')}:${String(seconds % 60).padStart(2, '0')}`;
-      duration.setAttribute('aria-label', `Duration: ${seconds} seconds`);
-    }
   });
   video.addEventListener('loadeddata', () => {
     poster.hidden = true;

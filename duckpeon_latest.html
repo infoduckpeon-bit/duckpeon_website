@@ -144,14 +144,14 @@ header{position:fixed;top:0;left:0;right:0;z-index:800;
   opacity:0;transform:translateY(-16px);
   transition:opacity 1s var(--ease) .55s,transform 1s var(--ease) .55s}
 .ready header{opacity:1;transform:none}
-.hdr-social{display:flex;gap:18px}
+.hdr-social{display:none;gap:18px}
 .hdr-social a i{font-style:normal;margin-left:2px;font-size:.92em}
 /* over the hero art the links sit top-right beside the burger, as in the
    reference. The whole bar is re-columned so the brand slot collapses rather
    than stretching; every other section keeps the 3-column grid. */
 body.hero-art header{grid-template-columns:1fr auto auto;
   column-gap:26px;align-items:start}
-body.hero-art .hdr-social{grid-column:2;color:var(--ochre);align-self:center}
+body.hero-art .hdr-social{display:flex;grid-column:2;color:var(--ochre);align-self:center}
 body.hero-art .hdr-social a{opacity:.95}
 body.hero-art .hdr-brand{grid-column:1;justify-self:start}
 body.hero-art .hdr-right{grid-column:3}
@@ -165,7 +165,7 @@ body.hero-art .hdr-right{grid-column:3}
 .hdr-brand.vis{opacity:1}
 .hdr-brand .logo-glow{height:28px}
 .hdr-wordmark{font-weight:800;font-size:16px;letter-spacing:-.04em;font-stretch:105%}
-.hdr-right{display:flex;justify-content:flex-end;align-items:center}
+.hdr-right{grid-column:3;display:flex;justify-content:flex-end;align-items:center}
 .hdr-lines{display:flex;flex-direction:column;gap:3px;width:24px}
 .hdr-lines i{display:block;height:1.5px;background:var(--ac);transition:width .55s var(--ease),background .5s var(--ease)}
 .hdr-lines i{width:24px}
@@ -778,9 +778,6 @@ h1,h2,h3{color:var(--fg);overflow-wrap:break-word}
 <!-- HEADER -->
 <header id="hdr">
   <div class="hdr-social"><a href="mailto:duckpeonn@gmail.com">Email<i>↗</i></a><a href="https://www.instagram.com/duckpeon?utm_source=ig_web_button_share_sheet&amp;evlk=ZDNlZDc0MzIxNw==" target="_blank" rel="noopener noreferrer" aria-label="Instagram">IG<i>↗</i></a><a href="https://bd.linkedin.com/company/duckpeon" target="_blank" rel="noopener noreferrer" aria-label="LinkedIn">LI<i>↗</i></a><a href="https://www.facebook.com/info.duckpeon" target="_blank" rel="noopener noreferrer" aria-label="Facebook">FB<i>↗</i></a></div>
-  <a href="#top" class="hdr-brand" id="hdr-brand">
-    <span class="hdr-wordmark"><span class="brand-d"></span>uckpeon</span>
-  </a>
   <div class="hdr-right">
     <button class="menu-btn" id="menu-open" aria-label="Open menu">
       <div class="hdr-lines"><i></i><i></i><i></i></div>
@@ -843,7 +840,6 @@ h1,h2,h3{color:var(--fg);overflow-wrap:break-word}
         <p class="showreel__status" role="status" hidden></p>
       </div>
     </div>
-    <figcaption class="showreel__caption"><span>Duckpeon / Showreel</span><span class="showreel__duration" aria-label="Duration: 43 seconds">00:43</span></figcaption>
   </figure>
 </section>
 
@@ -851,10 +847,8 @@ h1,h2,h3{color:var(--fg);overflow-wrap:break-word}
 <section class="clients band" id="clients">
   <div class="clients-head">
     <div>
-      <div class="eyebrow rv"><span>Selected clients</span></div>
-      <h2 class="clients-title rv d1" style="margin-top:16px">Brands that trusted us <i>first.</i></h2>
+      <h2 class="clients-title rv d1">Brands that trusted us <i>first.</i></h2>
     </div>
-    <div class="clients-meta rv d2" id="clients-count">Bangladesh &amp; beyond</div>
   </div>
   <div class="belt-row"><div class="belt" id="belt-a"></div></div>
   <div class="belt-row"><div class="belt" id="belt-b"></div></div>
@@ -867,17 +861,17 @@ h1,h2,h3{color:var(--fg);overflow-wrap:break-word}
     <article class="frame" data-cursor="View">
       <div class="frame-media"><video src="https://commondatastorage.googleapis.com/gtv-videos-bucket/sample/ForBiggerBlazes.mp4" muted loop playsinline preload="metadata"></video></div>
       <div class="frame-idx">DP—001</div>
-      <div class="frame-body"><div><h3 class="frame-title">Content Studio</h3><div class="frame-sub">Event Campaign · Full production</div></div><div class="frame-client"><b>Client</b>Placeholder Co.</div></div>
+      <div class="frame-body"><div><h3 class="frame-title">Content Studio</h3><div class="frame-sub">Event Campaign · Full production</div></div></div>
     </article>
     <article class="frame frame--artwork" data-cursor="View">
       <div class="frame-media"><img src="https://pub-231d33b88e1a479ab71ef7daf1f2aea9.r2.dev/yet-to-decided/creator.jpg" alt="Creators posing together beneath a tree" width="1440" height="960" loading="lazy" decoding="async"></div>
       <div class="frame-idx">DP—002</div>
-      <div class="frame-body"><div><h3 class="frame-title">Creator Network</h3><div class="frame-sub">Brand Campaign · Strategy &amp; film</div></div><div class="frame-client"><b>Client</b>Placeholder Co.</div></div>
+      <div class="frame-body"><div><h3 class="frame-title">Creator Network</h3><div class="frame-sub">Brand Campaign · Strategy &amp; film</div></div></div>
     </article>
     <article class="frame frame--artwork" data-cursor="View">
       <div class="frame-media"><img src="https://pub-231d33b88e1a479ab71ef7daf1f2aea9.r2.dev/yet-to-decided/meme-network.png" alt="Ducks surrounding a Trojan horse. Memes are narrative Trojan horses: they carry brand messages inside entertainment people choose to consume and share." width="1920" height="1193" loading="lazy" decoding="async"></div>
       <div class="frame-idx">DP—003</div>
-      <div class="frame-body"><div><h3 class="frame-title">Meme Network</h3><div class="frame-sub">Artist Campaign · Social rollout</div></div><div class="frame-client"><b>Client</b>Placeholder Co.</div></div>
+      <div class="frame-body"><div><h3 class="frame-title">Meme Network</h3><div class="frame-sub">Artist Campaign · Social rollout</div></div></div>
     </article>
   </div>
 </section>
@@ -1298,7 +1292,6 @@ const Cursor=(()=>{const el=document.getElementById('cursor');
 /* ═══ SCROLL SYSTEM ═══ */
 const root=document.documentElement;
 const heroMedia=document.getElementById('hero-media');
-const hdrBrand=document.getElementById('hdr-brand');
 const parallax=[...document.querySelectorAll('.par')];
 const frames=[...document.querySelectorAll('.frame')];
 const vfProg=document.getElementById('vf-prog');
@@ -1331,7 +1324,6 @@ function tick(){
   {
     const p=clamp01(y/(vh*.55));
     document.body.classList.toggle('hero-art',p<.55);
-    hdrBrand.classList.toggle('vis',p>.88);
   }
 
   /* hero art recedes */
@@ -1623,8 +1615,6 @@ const CLIENTS=[
   // duplicate each row so the wrap is seamless
   A.innerHTML=rowA.map(cell).join('').repeat(2);
   B.innerHTML=rowB.map(cell).join('').repeat(2);
-  const meta=document.getElementById('clients-count');
-  if(meta) meta.textContent=CLIENTS.length+'+ brands · Bangladesh & beyond';
 })();
 
 /* ═══ MARQUEE ═══ */
