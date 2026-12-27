@@ -405,29 +405,6 @@ h1,h2,h3{color:var(--fg);overflow-wrap:break-word}
 .frame--artwork .frame-title{color:var(--cream)}
 @media(max-width:760px){.frame-body{flex-direction:column;align-items:flex-start}.frame-client{text-align:left}}
 
-/* ═══ CASE ═══ */
-.case{padding-top:clamp(100px,13vw,180px);padding-bottom:clamp(100px,13vw,180px)}
-.case-lead{font-size:clamp(26px,4.4vw,62px);font-weight:500;letter-spacing:-.04em;
-  line-height:1.08;max-width:19ch;margin:26px 0 clamp(48px,7vw,90px);color:var(--purple)}
-.case-grid{display:grid;grid-template-columns:1.15fr 1fr;gap:clamp(30px,4.5vw,70px);align-items:start}
-.reel{position:relative;aspect-ratio:16/10;overflow:hidden;cursor:pointer}
-.reel video{width:100%;height:100%;object-fit:cover}
-.reel::after{content:'';position:absolute;inset:0;background:rgba(16,12,20,.25);transition:background .6s var(--ease)}
-.reel:hover::after{background:rgba(16,12,20,.02)}
-.case-side h3{font-size:clamp(24px,3.2vw,44px);font-weight:600;letter-spacing:-.04em;line-height:1.06;color:var(--purple)}
-.case-side p{color:var(--mu);font-size:15px;margin:16px 0 30px;max-width:42ch}
-.stats{display:grid;grid-template-columns:1fr 1fr;gap:1px;background:var(--ln);border-top:1px solid var(--ln)}
-.stat{background:var(--bg);padding:24px 0 8px}
-.stat b{display:block;font-size:clamp(32px,4.2vw,58px);font-weight:600;letter-spacing:-.04em;
-  line-height:1;font-variant-numeric:tabular-nums;color:var(--pink)}
-.stat span{font-family:var(--mono);font-size:9px;letter-spacing:.11em;text-transform:uppercase;color:var(--mu)}
-.link-u{display:inline-flex;align-items:center;gap:9px;margin-top:30px;position:relative;
-  font-family:var(--mono);font-size:10px;letter-spacing:.11em;text-transform:uppercase;padding-bottom:5px;
-  transition:gap .5s var(--ease)}
-.link-u::after{content:'';position:absolute;left:0;right:0;bottom:0;height:1px;background:var(--ac)}
-.link-u:hover{gap:18px}
-@media(max-width:900px){.case-grid{grid-template-columns:1fr}}
-
 /* ═══════════════════════════════════════════════════════════
    NETWORK — clustered creator graph.
    Grammar: RELATION. Communities of peers with lateral ties and
@@ -747,6 +724,7 @@ h1,h2,h3{color:var(--fg);overflow-wrap:break-word}
 <link rel="stylesheet" href="asset/why_choose_us/why-choose.css">
 <link rel="stylesheet" href="asset/services/service-helix.css">
 <link rel="stylesheet" href="asset/showreel/showreel.css">
+<link rel="stylesheet" href="asset/milestones/milestones.css">
 <script src="asset/showreel/showreel.js?v=2-audio-2" defer></script>
 <script src="asset/services/service-helix.js" defer></script>
 </head>
@@ -876,24 +854,30 @@ h1,h2,h3{color:var(--fg);overflow-wrap:break-word}
   </div>
 </section>
 
-<!-- CASE -->
-<section class="case" data-bg="244,237,226" data-fg="31,21,24" data-mu="107,90,82" data-ln="107,90,82" data-lna=".2" data-ac="226,99,140">
-  <div class="eyebrow rv"><span>Case study</span></div>
-  <h2 class="case-lead split">Behind every number there's a room full of people who didn't sleep.</h2>
-  <div class="case-grid">
-    <div class="reel clip" data-cursor="Play" role="button" tabindex="0">
-      <video src="https://commondatastorage.googleapis.com/gtv-videos-bucket/sample/TearsOfSteel.mp4" muted loop playsinline preload="metadata"></video>
+<!-- MILESTONES: achieved figures and the next chapter, in a branded bento. -->
+<section class="milestones" id="milestones" aria-labelledby="milestones-heading" data-bg="244,237,226" data-fg="31,21,24" data-mu="107,90,82" data-ln="107,90,82" data-lna=".2" data-ac="226,99,140">
+  <div class="milestones-bento">
+    <div class="milestones-banner rv">
+      <img src="asset/milestones/mediocrity-muted-v2.png" width="2172" height="724" alt="Mediocrity was never an option. Duckpeon." loading="lazy" decoding="async">
     </div>
-    <div class="case-side rv d1">
-      <h3>Campaign Name Placeholder</h3>
-      <p>Shifted Pathao from struggling engagement to 1B+ views on TikTok. Native, Gen-Z-aligned content scaled organically across Instagram and Facebook, becoming their fastest-growing social channel.</p>
-      <div class="stats">
-        <div class="stat"><b data-count="35" data-suffix="%">0%</b><span>Engagement lift</span></div>
-        <div class="stat"><b data-count="24" data-suffix="%">0%</b><span>Revenue growth</span></div>
-        <div class="stat"><b data-count="1.2" data-suffix="M">0M</b><span>Organic reach</span></div>
-        <div class="stat"><b data-count="9" data-pad="2">00</b><span>Days to ship</span></div>
-      </div>
-      <a href="#" class="link-u">View project →</a>
+    <div class="milestones-card milestones-clients rv">
+      <h3 class="milestones-label">Clients</h3>
+      <p class="milestones-number">90<span>+</span></p>
+      <p class="milestones-caption">Brands we've worked with.</p>
+    </div>
+    <div class="milestones-card milestones-campaigns rv d1">
+      <h3 class="milestones-label">Campaigns</h3>
+      <p class="milestones-number">48</p>
+    </div>
+    <div class="milestones-card milestones-award rv d2">
+      <h3 class="milestones-label">Award</h3>
+      <p class="milestones-number">1</p>
+      <svg class="milestones-spark" viewBox="0 0 80 80" fill="none" aria-hidden="true"><path d="M40 3v74M3 40h74M14 14l52 52M14 66l52-52" stroke="currentColor" stroke-width="5"/></svg>
+    </div>
+    <div class="milestones-card milestones-vision rv d2">
+      <p class="milestones-label">2027</p>
+      <h2 id="milestones-heading">The dream is now <em>bigger than ever.</em></h2>
+      <p class="milestones-copy">We're building Duckpeon into an industry leader by 2027. One-stop marketing for every industry giant.</p>
     </div>
   </div>
 </section>
@@ -1305,7 +1289,7 @@ const PALETTES=[...document.querySelectorAll('[data-bg]')].map(el=>({
 
 const LABELS=[
   ['.hero','SEC 01 — INDEX'],['.showreel','SEC 02 — SHOWREEL'],
-  ['.work','SEC 03 — WORK'],['.case','SEC 04 — CASE'],
+  ['.work','SEC 03 — WORK'],['.milestones','SEC 04 — MILESTONES'],
   ['.services','SEC 05 — SERVICES'],['.bento','SEC 06 — WHY US'],
   ['.faq','SEC 07 — FAQ'],['.footer','SEC 08 — CONTACT']
 ].map(([s,t])=>({el:document.querySelector(s),t})).filter(o=>o.el);
