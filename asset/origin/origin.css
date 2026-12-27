@@ -1,0 +1,107 @@
+.origin {
+  position: relative;
+  isolation: isolate;
+  min-height: clamp(760px, 56vw, 960px);
+  display: grid;
+  grid-template-columns: 55% 45%;
+  align-items: center;
+  padding: 0;
+  overflow: hidden;
+  background: var(--cream);
+  color: var(--muted);
+}
+.origin-photo {
+  position: absolute;
+  z-index: -1;
+  inset: 0;
+  margin: 0;
+}
+.origin-photo img {
+  display: block;
+  position: absolute;
+  left: -12%;
+  height: 100%;
+  width: auto;
+  max-width: none;
+  -webkit-mask-image: linear-gradient(to right, #000 69%, transparent 79%);
+  mask-image: linear-gradient(to right, #000 69%, transparent 79%);
+}
+.origin-photo::after {
+  content: '';
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(to top, var(--cream) 0%, transparent 22%);
+  pointer-events: none;
+}
+.origin-photo figcaption {
+  position: absolute;
+  z-index: 1;
+  bottom: 42px;
+  left: var(--edge);
+  color: var(--purple);
+  font-family: var(--mono);
+  font-size: 9px;
+  line-height: 1.8;
+  letter-spacing: .08em;
+}
+.origin-photo figcaption span { display: block; color: var(--muted); }
+.origin-note {
+  grid-column: 2;
+  padding: 70px var(--edge) 74px 0;
+  max-width: 760px;
+}
+/* Poppins headings, with a smaller, lighter italic date. */
+.origin-kicker,
+.origin h2 {
+  color: var(--purple);
+  margin: 0 0 32px;
+  font: 600 clamp(38px, 3.6vw, 64px)/1.08 'Poppins', sans-serif;
+  letter-spacing: -.035em;
+  overflow-wrap: normal;
+}
+.origin-kicker { margin-bottom: 10px; }
+.origin h2 {
+  margin-left: clamp(24px, 3.2vw, 60px);
+  font-size: clamp(28px, 2.6vw, 46px);
+  font-weight: 400;
+  font-style: italic;
+}
+.origin-story {
+  max-width: 610px;
+  font: 400 clamp(17px, 1.25vw, 22px)/1.65 'Poppins', sans-serif;
+  letter-spacing: 0;
+}
+.origin-story p { margin: 0 0 .75em; }
+.origin-story p:last-child { margin-bottom: 0; }
+.origin-story em {
+  font-style: normal;
+  text-decoration: underline;
+  text-decoration-color: var(--pink);
+  text-decoration-thickness: 2px;
+  text-underline-offset: .15em;
+}
+@media (min-width: 1800px) {
+  .origin-note { padding-left: 12px; }
+}
+@media (max-width: 900px) {
+  .origin { display: block; min-height: 0; }
+  .origin-photo { position: relative; height: auto; aspect-ratio: 1.5; }
+  .origin-photo img {
+    position: static;
+    width: 100%;
+    height: auto;
+    -webkit-mask-image: linear-gradient(to right, #000 69%, transparent 79%);
+    mask-image: linear-gradient(to right, #000 69%, transparent 79%);
+  }
+  .origin-photo::after { background: linear-gradient(to top, var(--cream), transparent 34%); }
+  .origin-photo figcaption { bottom: 18px; font-size: 8px; }
+  .origin-note { padding: 28px var(--edge) 64px; max-width: 720px; }
+  .origin-kicker,
+  .origin h2 { font-size: clamp(32px, 5.5vw, 48px); }
+  .origin h2 {
+    margin-bottom: 24px;
+    margin-left: 24px;
+    font-size: clamp(25px, 4.2vw, 36px);
+  }
+  .origin-story { font-size: clamp(17px, 2.5vw, 20px); }
+}
