@@ -1,4 +1,4 @@
-/* Finite, scroll-driven helix. CSS sticky holds the scene; no wheel trap is added. */
+/* Creative archive: native scrolling, a finite 3D timeline, no section wheel trap. */
 (() => {
   'use strict';
   const section = document.querySelector('.services--helix');
@@ -6,14 +6,19 @@
   const pin = section.querySelector('.helix-pin');
   const track = section.querySelector('.helix-track');
   const space = section.querySelector('.helix-space');
+  const world = section.querySelector('.helix-world');
   const cards = [...section.querySelectorAll('.helix-card')];
   const indexList = section.querySelector('.helix-index');
   const detail = section.querySelector('.helix-detail');
   const progressBar = section.querySelector('.helix-progress');
   const progressFill = progressBar.querySelector('span');
   const hint = section.querySelector('#helix-hint');
+  const positionLabel = section.querySelector('.helix-position');
   const count = cards.length;
-  const preference = matchMedia('(min-width: 961px) and (min-height: 640px) and (prefers-reduced-motion: no-preference)');
+  if (count < 2) return;
+  const preference = matchMedia('(min-width:961px) and (min-height:640px) and (prefers-reduced-motion:no-preference)');
+  const mobilePreference = matchMedia('(max-width:960px) and (prefers-reduced-motion:no-preference)');
+  const reducedMotion = matchMedia('(prefers-reduced-motion:reduce)');
   const services = cards.map(card => ({
     name: card.querySelector('.helix-card__name').textContent,
     description: card.querySelector('.helix-card__info p').textContent,
@@ -21,181 +26,233 @@
   }));
   const clamp = (n, min, max) => Math.min(max, Math.max(min, n));
   const number = n => String(n + 1).padStart(2, '0');
-  const entryDistance = () => window.innerHeight * .65;
-  const exitDistance = () => window.innerHeight * .3;
-  let enabled = false;
-  let visible = false;
-  let selected = -1;
-  let radius = 200;
-  let pitch = 135;
-  let depth = 240;
-  let sceneScale = 1;
-  let travel = 3000;
-  let frameId = 0;
+  const entryDistance = () => innerHeight * .25;
+  const exitDistance = () => innerHeight * .18;
+  let enabled = false, swipe = false, visible = false, selected = -1;
+  let radius = 310, pitch = 155, depth = 340, sceneScale = 1, travel = 3000;
+  let frameId = 0, galleryFrame = 0, detailTimer = 0, requestedIndex = null;
+  let detailAnimations = [];
+  section.style.setProperty('--helix-count', count);
 
-  const indexItems = services.map((service, index) => {
-    const item = document.createElement('li');
-    const ordinal = document.createElement('span');
-    ordinal.textContent = number(index);
-    const label = document.createElement('span');
-    label.textContent = service.name;
-    item.append(ordinal, label);
-    indexList.append(item);
-    return item;
-  });
+  const mobileList = document.createElement('ol');
+  mobileList.className = 'helix-mobile-index';
+  mobileList.setAttribute('aria-label', 'Choose a service');
+  space.after(mobileList);
+  function makeNavigation(list, tooltips) {
+    return services.map((service, index) => {
+      const item = document.createElement('li');
+      const button = document.createElement('button');
+      button.type = 'button';
+      button.setAttribute('aria-label', `${number(index)}. ${service.name}`);
+      button.setAttribute('aria-controls', tooltips ? 'helix-detail' : cards[index].id);
+      const ordinal = document.createElement('span');
+      ordinal.textContent = number(index);
+      button.append(ordinal);
+      if (tooltips) {
+        const label = document.createElement('span');
+        label.className = 'helix-index__name';
+        label.setAttribute('aria-hidden', 'true');
+        label.textContent = service.name;
+        button.append(label);
+      }
+      button.addEventListener('click', () => goToService(index));
+      item.append(button);
+      list.append(item);
+      return button;
+    });
+  }
+  const indexButtons = makeNavigation(indexList, true);
+  const mobileButtons = makeNavigation(mobileList, false);
 
+  function writeDetail(target, index) {
+    const service = services[index];
+    target.querySelector('.helix-detail__index').textContent = `SERVICE ${number(index)} / ${number(count - 1)}`;
+    target.querySelector('h3').textContent = service.name;
+    target.querySelector('.helix-detail__description').textContent = service.description;
+    target.querySelector('.helix-detail__tags').replaceChildren(...service.tags.map(tag => {
+      const li = document.createElement('li'); li.textContent = tag; return li;
+    }));
+  }
+  function cancelDetailMotion() {
+    clearTimeout(detailTimer);
+    detailAnimations.forEach(animation => animation.cancel());
+    detailAnimations = [];
+  }
   function updateDetails(index) {
     if (index === selected) return;
+    const animate = selected !== -1 && enabled && visible && !document.hidden && !reducedMotion.matches;
     selected = index;
-    const service = services[index];
-    detail.querySelector('.helix-detail__index').textContent = `${number(index)} / ${number(count - 1)}`;
-    detail.querySelector('h3').textContent = service.name;
-    detail.querySelector('.helix-detail__description').textContent = service.description;
-    detail.querySelector('.helix-detail__tags').replaceChildren(...service.tags.map(tag => {
-      const li = document.createElement('li');
-      li.textContent = tag;
-      return li;
+    positionLabel.textContent = `${number(index)} / ${number(count - 1)}`;
+    [indexButtons, mobileButtons].forEach(buttons => buttons.forEach((button, i) => {
+      if (i === index) button.setAttribute('aria-current', 'true');
+      else button.removeAttribute('aria-current');
     }));
-    section.querySelector('.helix-position').textContent = `${number(index)} / ${number(count - 1)}`;
-    indexItems.forEach((item, i) => {
-      if (i === index) item.setAttribute('aria-current', 'true');
-      else item.removeAttribute('aria-current');
-      cards[i].classList.toggle('is-selected', i === index);
-    });
+    cards.forEach((card, i) => card.classList.toggle('is-selected', i === index));
     section.dataset.activeService = String(index);
+    cancelDetailMotion();
+    if (!animate || !detail.animate) { writeDetail(detail, index); return; }
+    detailAnimations.push(detail.animate([{opacity:1},{opacity:0}], {duration:90,fill:'forwards'}));
+    detailTimer = setTimeout(() => {
+      detailAnimations.forEach(animation => animation.cancel());
+      writeDetail(detail, index);
+      detailAnimations = [...detail.children].map((element, i) => element.animate(
+        [{opacity:0,transform:'translateY(12px)'},{opacity:1,transform:'translateY(0)'}],
+        {duration:260,delay:Math.max(0,i-1)*50,easing:'cubic-bezier(.22,1,.36,1)',fill:'backwards'}
+      ));
+    }, 90);
   }
 
+  // Reserve the longest real copy, rather than a guessed height that jumps per service.
+  function measureDetails() {
+    const probe = detail.cloneNode(true);
+    probe.removeAttribute('id'); probe.removeAttribute('aria-live');
+    probe.setAttribute('aria-hidden','true'); probe.inert = true;
+    probe.style.cssText = `position:absolute;visibility:hidden;pointer-events:none;width:${detail.clientWidth}px;min-height:0;`;
+    detail.parentElement.append(probe);
+    let height = 0;
+    services.forEach((_, index) => { writeDetail(probe, index); height = Math.max(height, probe.offsetHeight); });
+    probe.remove();
+    detail.style.minHeight = `${height}px`;
+  }
+
+  // A gentle dwell, not a snap: the scroll-to-service endpoints remain exact integers.
+  function timelinePosition(progress) {
+    const raw = progress * (count - 1);
+    const step = Math.floor(raw), t = raw - step;
+    return step + t - .55 * Math.sin(2 * Math.PI * t) / (2 * Math.PI);
+  }
   function render(position) {
     cards.forEach((card, index) => {
-      // Keep the manual version's surrounding spiral. The scroll timeline
-      // still ends at the final service; only the background card positions wrap.
       const distance = ((index - position + count / 2) % count + count) % count - count / 2;
-      const angle = distance * 1.12;
-      const x = Math.sin(angle) * radius;
-      const y = distance * pitch;
-      const z = (Math.cos(angle) - 1) * depth + 45 * sceneScale;
-      const edge = clamp((3 - Math.abs(distance)) / .5, 0, 1);
-      const opacity = (1 - Math.min(.36, Math.abs(distance) * .15)) * edge;
-      card.style.transform = `translate(-50%, -50%) translate3d(${x.toFixed(2)}px, ${y.toFixed(2)}px, ${z.toFixed(2)}px) rotateY(${(-distance * 25).toFixed(2)}deg) rotateZ(${(distance * 2).toFixed(2)}deg)`;
+      const abs = Math.abs(distance), angle = distance * 1.25;
+      const x = Math.sin(angle) * radius, y = distance * pitch;
+      const z = (Math.cos(angle) - 1) * depth + 65 * sceneScale;
+      // Zero-opacity band on BOTH sides of the wrap; no visible teleport at +/-2.5.
+      const edge = clamp((count / 2 - abs - .1) / .7, 0, 1);
+      const opacity = Math.max(.2, 1 - abs * .26) * edge;
+      const scale = 1 - Math.min(abs * .08, .18);
+      card.style.transform = `translate(-50%,-50%) translate3d(${x.toFixed(2)}px,${y.toFixed(2)}px,${z.toFixed(2)}px) rotateY(${(-distance*32).toFixed(2)}deg) rotateZ(${(distance*4).toFixed(2)}deg) scale(${scale.toFixed(4)})`;
       card.style.opacity = opacity.toFixed(3);
-      card.setAttribute('aria-hidden', String(opacity <= .15));
+      const hidden = String(opacity < .15);
+      if (card.getAttribute('aria-hidden') !== hidden) card.setAttribute('aria-hidden', hidden);
     });
   }
-
   function readScroll() {
-    cancelAnimationFrame(frameId);
-    frameId = 0;
+    cancelAnimationFrame(frameId); frameId = 0;
     if (!enabled || document.hidden) return;
-    // Read the live top: images/fonts above the section can change its offset.
     const top = track.getBoundingClientRect().top;
-    // One timeline spans entry, pinning and departure. The first service is
-    // already advancing before the scene pins: no separate settling motion.
-    // Finish early in the departure so the last service is still in view.
-    const entry = entryDistance();
-    const exit = exitDistance();
+    const entry = entryDistance(), exit = exitDistance();
     const progress = clamp((entry - top) / (entry + travel + exit), 0, 1);
-    const position = progress * (count - 1);
+    const position = timelinePosition(progress);
     updateDetails(clamp(Math.round(position), 0, count - 1));
     render(position);
+    if (requestedIndex !== null && Math.abs(position-requestedIndex) < .005) requestedIndex = null;
     progressFill.style.transform = `scaleX(${progress.toFixed(4)})`;
-    const percent = Math.round(progress * 100);
-    if (progressBar.getAttribute('aria-valuenow') !== String(percent)) {
-      progressBar.setAttribute('aria-valuenow', String(percent));
-    }
-    hint.textContent = position >= count - 1 ? 'Keep scrolling to continue ↓' : 'Scroll to explore ↓';
-    section.dataset.scrollPhase = top >= entry ? 'before'
-      : top > 0 ? 'entering'
-      : -top < travel ? 'pinned'
-      : -top < travel + exit ? 'leaving' : 'after';
+    const percent = String(Math.round(progress * 100));
+    if (progressBar.getAttribute('aria-valuenow') !== percent) progressBar.setAttribute('aria-valuenow', percent);
+    const message = progress >= .999 ? 'Keep scrolling to continue \u2193' : 'Scroll to explore \u2193';
+    if (hint.textContent !== message) hint.textContent = message;
+    const phase = top >= entry ? 'before' : top > 0 ? 'entering' : -top < travel ? 'pinned' : -top < travel + exit ? 'leaving' : 'after';
+    if (section.dataset.scrollPhase !== phase) section.dataset.scrollPhase = phase;
   }
-
   function schedule() {
     if (enabled && visible && !document.hidden && !frameId) frameId = requestAnimationFrame(readScroll);
   }
-
+  function readGallery() {
+    galleryFrame = 0;
+    if (!swipe) return;
+    const left = world.getBoundingClientRect().left + 20;
+    let nearest = 0, distance = Infinity;
+    cards.forEach((card, index) => {
+      const delta = Math.abs(card.getBoundingClientRect().left-left);
+      if (delta < distance) { distance = delta; nearest = index; }
+    });
+    updateDetails(nearest);
+    if (requestedIndex === nearest) requestedIndex = null;
+  }
+  function goToService(index) {
+    if (!enabled && !swipe) return;
+    const target = clamp(index,0,count-1);
+    requestedIndex = target;
+    if (swipe) {
+      const left = world.scrollLeft + cards[target].getBoundingClientRect().left - world.getBoundingClientRect().left - 20;
+      world.scrollTo({left,behavior:'smooth'});
+      return;
+    }
+    const start = track.getBoundingClientRect().top + scrollY;
+    const entry = entryDistance(), exit = exitDistance();
+    const top = Math.max(0,start-entry+target/(count-1)*(entry+travel+exit));
+    if (typeof Scroll !== 'undefined' && typeof Scroll.to === 'function') Scroll.to(top);
+    else window.scrollTo({top,behavior:'smooth'});
+  }
   function measure() {
-    if (!enabled) return;
-    travel = Math.round(Math.max(380, window.innerHeight * .55) * (count - 1 + .4));
-    section.style.setProperty('--helix-travel', `${travel}px`);
-    // Fit one composition to the actual stage in both dimensions. All card,
-    // spacing and perspective measurements share this scale, with no desktop
-    // pixel cap that leaves the cards stranded in a large monitor's viewport.
-    sceneScale = Math.min(space.clientWidth / 900, space.clientHeight / 650);
-    space.style.setProperty('--helix-scene-scale', String(sceneScale));
-    radius = 270 * sceneScale;
-    pitch = 136 * sceneScale;
-    depth = 240 * sceneScale;
+    if (!enabled) { if (swipe) readGallery(); return; }
+    travel = Math.round(Math.max(420,innerHeight*.62)*(count-1+.4));
+    section.style.setProperty('--helix-travel',`${travel}px`);
+    // Shared scale fits depth, the taller 16:10 cards, and the laptop stage together.
+    sceneScale = Math.min(space.clientWidth/760,space.clientHeight/680);
+    space.style.setProperty('--helix-scene-scale',String(sceneScale));
+    radius = 310*sceneScale; pitch = 155*sceneScale; depth = 340*sceneScale;
+    measureDetails();
     readScroll();
   }
-
   function configure() {
-    cancelAnimationFrame(frameId);
-    frameId = 0;
-    enabled = preference.matches && CSS.supports('transform-style', 'preserve-3d');
-    section.classList.toggle('helix-enabled', enabled);
-    space.tabIndex = enabled ? 0 : -1;
-    if (enabled) {
-      space.setAttribute('role', 'region');
-      space.setAttribute('aria-label', 'Services. Scroll or use up and down arrow keys to explore.');
-      space.setAttribute('aria-describedby', 'helix-hint');
-      measure();
-    } else {
+    cancelAnimationFrame(frameId); frameId = 0;
+    cancelAnimationFrame(galleryFrame); galleryFrame = 0;
+    cancelDetailMotion(); requestedIndex = null;
+    enabled = preference.matches && CSS.supports('transform-style','preserve-3d');
+    swipe = mobilePreference.matches;
+    section.classList.toggle('helix-enabled',enabled);
+    section.classList.toggle('helix-swipe',swipe);
+    space.tabIndex = enabled || swipe ? 0 : -1;
+    if (enabled || swipe) {
+      space.setAttribute('role','region');
+      space.setAttribute('aria-label',enabled ? 'Services. Scroll or use arrow keys to explore.' : 'Services. Swipe or use left and right arrow keys to explore.');
+    } else { space.removeAttribute('role'); space.removeAttribute('aria-label'); }
+    if (enabled) { space.setAttribute('aria-describedby','helix-hint'); measure(); }
+    else {
       section.style.removeProperty('--helix-travel');
       space.style.removeProperty('--helix-scene-scale');
+      detail.style.removeProperty('min-height');
       delete section.dataset.scrollPhase;
-      space.removeAttribute('role');
       space.removeAttribute('aria-describedby');
-      cards.forEach(card => {
-        card.style.removeProperty('transform');
-        card.style.removeProperty('opacity');
-        card.removeAttribute('aria-hidden');
-      });
+      cards.forEach(card => { card.style.removeProperty('transform'); card.style.removeProperty('opacity'); card.removeAttribute('aria-hidden'); });
+      if (swipe) readGallery();
     }
+    writeDetail(detail,Math.max(0,selected));
   }
 
-  // Keyboard navigation uses the page's existing scroll controller, so its
-  // wheel easing cannot pull the page back after a keyboard-initiated scroll.
-  space.addEventListener('keydown', event => {
-    if (!enabled || event.altKey || event.ctrlKey || event.metaKey) return;
-    const y = window.scrollY;
-    const start = track.getBoundingClientRect().top + y;
-    const steps = {
-      ArrowDown: y + 140,
-      ArrowUp: y - 140,
-      PageDown: y + window.innerHeight * .8,
-      PageUp: y - window.innerHeight * .8,
-      ' ': y + (event.shiftKey ? -1 : 1) * window.innerHeight * .8,
-      Home: start - entryDistance(),
-      End: start + travel + exitDistance(),
-    };
+  section.addEventListener('keydown',event => {
+    if ((!enabled && !swipe) || event.altKey || event.ctrlKey || event.metaKey) return;
+    if (!event.target.closest('.helix-space,.helix-index,.helix-mobile-index')) return;
+    const current = requestedIndex ?? selected;
+    const steps = enabled
+      ? {ArrowDown:current+1,ArrowUp:current-1,ArrowRight:current+1,ArrowLeft:current-1,PageDown:current+1,PageUp:current-1,Home:0,End:count-1}
+      : {ArrowRight:current+1,ArrowLeft:current-1,Home:0,End:count-1};
     if (!(event.key in steps)) return;
     event.preventDefault();
-    const top = Math.max(0, steps[event.key]);
-    if (typeof Scroll !== 'undefined') Scroll.to(top);
-    else window.scrollTo({ top, behavior: 'auto' });
+    const target = clamp(steps[event.key],0,count-1);
+    if (event.target.closest('.helix-index')) indexButtons[target].focus({preventScroll:true});
+    if (event.target.closest('.helix-mobile-index')) mobileButtons[target].focus({preventScroll:true});
+    goToService(target);
   });
-
-  window.addEventListener('scroll', schedule, { passive: true });
-  window.addEventListener('resize', measure);
+  window.addEventListener('wheel',()=>{requestedIndex=null;},{passive:true});
+  window.addEventListener('touchstart',()=>{requestedIndex=null;},{passive:true});
+  window.addEventListener('scroll',schedule,{passive:true});
+  world.addEventListener('scroll',()=>{if(swipe&&!galleryFrame) galleryFrame=requestAnimationFrame(readGallery);},{passive:true});
+  window.addEventListener('resize',measure);
   new IntersectionObserver(entries => {
     visible = entries[0].isIntersecting;
-    if (visible) schedule();
-    else {
-      cancelAnimationFrame(frameId);
-      frameId = 0;
-      // Resolve to the appropriate endpoint even on a scrollbar jump past it.
-      readScroll();
-    }
-  }, { rootMargin: '100px' }).observe(track);
+    if (visible) schedule(); else { cancelAnimationFrame(frameId); frameId=0; readScroll(); }
+  },{rootMargin:'100px'}).observe(track);
   const resize = new ResizeObserver(measure);
-  resize.observe(space);
-  resize.observe(pin);
-  preference.addEventListener('change', configure);
-  document.addEventListener('visibilitychange', () => {
-    if (document.hidden) { cancelAnimationFrame(frameId); frameId = 0; }
+  resize.observe(space); resize.observe(pin);
+  preference.addEventListener('change',configure);
+  mobilePreference.addEventListener('change',configure);
+  document.addEventListener('visibilitychange',()=>{
+    if(document.hidden) {cancelAnimationFrame(frameId);frameId=0;cancelDetailMotion();writeDetail(detail,Math.max(0,selected));}
     else schedule();
   });
-  if (document.fonts) document.fonts.ready.then(measure);
-  updateDetails(0);
-  configure();
+  if(document.fonts) document.fonts.ready.then(measure);
+  updateDetails(0); configure();
 })();
