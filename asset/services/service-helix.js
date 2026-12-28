@@ -27,9 +27,10 @@
   const clamp = (n, min, max) => Math.min(max, Math.max(min, n));
   const number = n => String(n + 1).padStart(2, '0');
   const entryDistance = () => innerHeight * .25;
-  const exitDistance = () => innerHeight * .18;
+  let departureClearance = innerHeight * .18;
+  const exitDistance = () => Math.min(innerHeight * .18, departureClearance);
   let enabled = false, swipe = false, visible = false, selected = -1;
-  let radius = 310, pitch = 155, depth = 340, sceneScale = 1, travel = 3000;
+  let radius = 340, pitch = 100, depth = 425, sceneScale = 1, travel = 3000, lift = 0;
   let frameId = 0, galleryFrame = 0, detailTimer = 0, requestedIndex = null;
   let detailAnimations = [];
   section.style.setProperty('--helix-count', count);
@@ -125,13 +126,14 @@
     cards.forEach((card, index) => {
       const distance = ((index - position + count / 2) % count + count) % count - count / 2;
       const abs = Math.abs(distance), angle = distance * 1.25;
-      const x = Math.sin(angle) * radius, y = distance * pitch;
+      const x = Math.sin(angle) * radius, y = distance * pitch - lift;
       const z = (Math.cos(angle) - 1) * depth + 65 * sceneScale;
-      // Zero-opacity band on BOTH sides of the wrap; no visible teleport at +/-2.5.
-      const edge = clamp((count / 2 - abs - .1) / .7, 0, 1);
+      // Three prominent cards at rest; the remaining cards fade out before wrapping.
+      const fade = clamp((abs - 1.05) / .75, 0, 1);
+      const edge = 1 - fade * fade * (3 - 2 * fade);
       const opacity = Math.max(.2, 1 - abs * .26) * edge;
-      const scale = 1 - Math.min(abs * .08, .18);
-      card.style.transform = `translate(-50%,-50%) translate3d(${x.toFixed(2)}px,${y.toFixed(2)}px,${z.toFixed(2)}px) rotateY(${(-distance*32).toFixed(2)}deg) rotateZ(${(distance*4).toFixed(2)}deg) scale(${scale.toFixed(4)})`;
+      const scale = 1 - Math.min(abs * .14, .24);
+      card.style.transform = `translate(-50%,-50%) translate3d(${x.toFixed(2)}px,${y.toFixed(2)}px,${z.toFixed(2)}px) rotateY(${(-distance*36).toFixed(2)}deg) rotateZ(${(distance*3).toFixed(2)}deg) scale(${scale.toFixed(4)})`;
       card.style.opacity = opacity.toFixed(3);
       const hidden = String(opacity < .15);
       if (card.getAttribute('aria-hidden') !== hidden) card.setAttribute('aria-hidden', hidden);
@@ -190,10 +192,42 @@
     travel = Math.round(Math.max(420,innerHeight*.62)*(count-1+.4));
     section.style.setProperty('--helix-travel',`${travel}px`);
     // Shared scale fits depth, the taller 16:10 cards, and the laptop stage together.
-    sceneScale = Math.min(space.clientWidth/760,space.clientHeight/680);
+    sceneScale = Math.min(space.clientWidth/760,space.clientHeight/650);
     space.style.setProperty('--helix-scene-scale',String(sceneScale));
-    radius = 310*sceneScale; pitch = 155*sceneScale; depth = 340*sceneScale;
+    radius = 340*sceneScale; pitch = 100*sceneScale; depth = 425*sceneScale;
+    // Keep a little lift under the persistent heading, bounded by all three
+    // foreground cards so the previous card stays fully visible.
+    lift = 0;
+    space.style.setProperty('--helix-lift','0px');
+    render(0);
+    const bounds = space.getBoundingClientRect();
+    const prominent = [cards[count-1],cards[0],cards[1]];
+    // A taller laptop can otherwise grow the lateral cards beyond the column.
+    // Fit radius, not card width, to retain the larger foreground card.
+    for (let pass=0; pass<10; pass++) {
+      const fits = prominent.every(card => {
+        const rect = card.getBoundingClientRect();
+        return rect.left >= bounds.left+12 && rect.right <= bounds.right-12;
+      });
+      if (fits) break;
+      radius *= .94;
+      render(0);
+    }
+    const top = Math.min(...prominent.map(card => card.getBoundingClientRect().top));
+    lift = Math.min(36,Math.max(0,top-bounds.top-8));
+    space.style.setProperty('--helix-lift',`${lift}px`);
+    render(0);
+    const cardTop = cards[0].getBoundingClientRect().top-bounds.top;
+    // Finish the final service while both its card and the persistent heading
+    // are still visible, then let the whole composition flow out.
+    const layoutTop = section.querySelector('.helix-layout').getBoundingClientRect().top-pin.getBoundingClientRect().top;
+    const headingTop = section.querySelector('.helix-heading').getBoundingClientRect().top-pin.getBoundingClientRect().top;
+    departureClearance = Math.max(0,Math.min(cardTop+layoutTop-40,headingTop-32));
+    section.style.setProperty('--helix-exit',`${exitDistance()}px`);
     measureDetails();
+    const sidebar = detail.parentElement;
+    const available = sidebar.clientHeight-detail.offsetHeight-indexList.offsetHeight-16;
+    sidebar.style.setProperty('--helix-copy-top',`${Math.max(0,Math.min(cardTop,available))}px`);
     readScroll();
   }
   function configure() {
@@ -212,7 +246,10 @@
     if (enabled) { space.setAttribute('aria-describedby','helix-hint'); measure(); }
     else {
       section.style.removeProperty('--helix-travel');
+      section.style.removeProperty('--helix-exit');
       space.style.removeProperty('--helix-scene-scale');
+      space.style.removeProperty('--helix-lift');
+      detail.parentElement.style.removeProperty('--helix-copy-top');
       detail.style.removeProperty('min-height');
       delete section.dataset.scrollPhase;
       space.removeAttribute('aria-describedby');

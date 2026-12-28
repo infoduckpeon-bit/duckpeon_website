@@ -8,7 +8,7 @@
   color: var(--helix-ink);
   --helix-ease: cubic-bezier(.22, 1, .36, 1);
   padding-inline: 5.5vw;
-  padding-top: clamp(70px, 7vw, 110px);
+  padding-top: clamp(54px, calc(7vw - 16px), 94px);
   padding-bottom: clamp(65px, 6vw, 100px);
 }
 .helix-heading {
@@ -16,15 +16,15 @@
   justify-content: space-between;
   align-items: flex-end;
   gap: 30px;
-  padding-bottom: 30px;
+  padding-bottom: 20px;
   border-bottom: 1px solid var(--helix-rule);
 }
 .services--helix .eyebrow { color: var(--helix-purple); }
 .services--helix .eyebrow::before { background: var(--helix-purple); animation: none; }
 .services--helix .services-h {
-  margin: 22px 0 0;
+  margin: 14px 0 0;
   font-family: 'Inter Tight Local', var(--display);
-  font-size: clamp(64px, 8vw, 144px);
+  font-size: clamp(56px, 7vw, 126px);
   font-weight: 700;
   letter-spacing: -.06em;
   line-height: .92;
@@ -107,22 +107,29 @@
 .helix-enabled .helix-track { height: calc(100dvh + var(--helix-travel, 3000px)); }
 .helix-enabled .helix-pin {
   position: sticky; top: 0; display: grid;
-  grid-template-rows: minmax(0, 1fr) auto;
-  height: 100dvh; padding: 76px 0 28px;
+  grid-template-rows: auto minmax(0, 1fr); gap: 20px;
+  height: 100dvh; padding: 40px 0;
 }
+/* The section heading belongs to the sticky composition, not the page above it. */
+.helix-enabled .helix-heading { width: 100%; padding-bottom: 16px; }
+.helix-enabled .services-h { font-size: clamp(52px,4.6vw,80px); margin-top: 10px; }
+.helix-enabled .helix-heading .eyebrow { font-size: 10px; }
+.helix-enabled .helix-heading__note { font-size: clamp(15px,1vw,18px); }
 .helix-enabled .helix-layout {
   display: grid; grid-template-columns: minmax(280px, 32%) minmax(0, 1fr);
   gap: clamp(32px, 3vw, 48px); align-items: stretch; min-height: 0; padding: 0;
 }
 .helix-enabled .helix-sidebar {
-  display: flex; flex-direction: column; justify-content: center;
-  min-height: 0; max-width: 460px; gap: 32px; padding: 20px 0;
+  display: flex; flex-direction: column; justify-content: flex-start;
+  min-height: 0; max-width: 460px; gap: 16px; padding: var(--helix-copy-top, 40px) 0 0;
 }
+.helix-enabled .helix-detail { display: flex; flex-direction: column; }
 .helix-detail__index { font: 500 13px/1.5 var(--mono); letter-spacing: .1em; color: #79566f; }
 .helix-detail h3 { margin: 16px 0 20px; color: var(--helix-purple); font: 600 clamp(34px,3vw,56px)/1.05 'Inter Tight Local',var(--display); letter-spacing: -.045em; }
 .helix-detail__description { max-width: 42ch; font-size: clamp(17px,1.1vw,19px); line-height: 1.6; color: #564451; }
-.helix-detail__tags { margin-top: 20px; gap: 8px 16px; }
+.helix-detail__tags { margin-top: auto; padding-top: 20px; gap: 8px 14px; }
 .helix-detail__tags li { font-size: 11px; letter-spacing: .02em; }
+.helix-detail__tags li + li::before, .helix-card__info li + li::before { content: ""; display: inline-block; width: 4px; height: 4px; margin: 0 12px 2px 0; border-radius: 50%; background: #d4a04a; }
 .helix-index, .helix-mobile-index { list-style: none; margin: 0; padding: 0; }
 .helix-index { display: grid; grid-template-columns: repeat(var(--helix-count,5),minmax(0,1fr)); gap: 10px; }
 .helix-index li { min-width: 0; position: relative; }
@@ -151,24 +158,17 @@
 .helix-enabled .helix-showcase { display: grid; grid-template-rows: minmax(0,1fr) auto; min-width: 0; min-height: 0; }
 .helix-enabled .helix-space {
   position: relative; height: 100%; min-height: 0; overflow: hidden;
-  --helix-scene-scale: 1; perspective: calc(1250px * var(--helix-scene-scale));
-  perspective-origin: 47% 50%; touch-action: pan-y; user-select: none;
+  --helix-scene-scale: 1; perspective: calc(1450px * var(--helix-scene-scale));
+  perspective-origin: 47% calc(50% - var(--helix-lift, 0px)); touch-action: pan-y; user-select: none;
 }
 .helix-enabled .helix-world { position: absolute; inset: 0; display: block; transform: translateX(-3%); transform-style: preserve-3d; }
-/* Receding cards dissolve at the stage edges instead of meeting a hard crop. */
-.helix-enabled .helix-space::before, .helix-enabled .helix-space::after {
-  content: ''; position: absolute; left: 0; right: 0; height: 28px; z-index: 1;
-  pointer-events: none; background: linear-gradient(var(--helix-paper),transparent);
-}
-.helix-enabled .helix-space::before { top: 0; }
-.helix-enabled .helix-space::after { bottom: 0; transform: rotate(180deg); }
-.helix-enabled .helix-card { position: absolute; top: 50%; left: 50%; width: calc(440px * var(--helix-scene-scale)); backface-visibility: hidden; }
+.helix-enabled .helix-card { position: absolute; top: 50%; left: 50%; width: calc(484px * var(--helix-scene-scale)); backface-visibility: hidden; }
 .helix-enabled .helix-card__face {
   border-radius: calc(14px * var(--helix-scene-scale));
-  box-shadow: 0 2px 0 #4123421f, 0 12px 28px -14px #41234238, 0 30px 60px -30px #4123422e;
+  box-shadow: 0 1px 2px #41234212, 0 10px 24px -14px #41234226, 0 22px 44px -26px #41234221;
   transition: box-shadow 350ms var(--helix-ease);
 }
-.helix-enabled .helix-card.is-selected .helix-card__face { box-shadow: 0 4px 0 #4123421f, 0 24px 45px -16px #41234247, 0 50px 90px -35px #41234238; }
+.helix-enabled .helix-card.is-selected .helix-card__face { box-shadow: 0 2px 3px #41234214, 0 18px 34px -16px #41234233, 0 36px 65px -30px #4123422b; }
 .helix-enabled .helix-card__top { padding: calc(14px * var(--helix-scene-scale)) calc(18px * var(--helix-scene-scale)); font-size: calc(11px * var(--helix-scene-scale)); }
 .helix-enabled .helix-card__art { margin-inline: calc(10px * var(--helix-scene-scale)); border-radius: calc(7px * var(--helix-scene-scale)); }
 .helix-enabled .helix-card__bottom { padding: calc(18px * var(--helix-scene-scale)) calc(20px * var(--helix-scene-scale)) calc(22px * var(--helix-scene-scale)); min-height: calc(105px * var(--helix-scene-scale)); }
@@ -177,7 +177,7 @@
 .helix-enabled .helix-poster strong { font-size: calc(70px * var(--helix-scene-scale)); }
 .helix-enabled .helix-poster > span { font-size: calc(10px * var(--helix-scene-scale)); }
 .helix-enabled .helix-card__info { display: none; }
-.helix-enabled .helix-filament { display: block; position: absolute; top: 3%; left: 47%; width: 42%; height: 94%; transform: translateX(-50%); fill: none; stroke: #62237226; stroke-width: 1.25; pointer-events: none; }
+.helix-enabled .helix-filament { display: block; position: absolute; top: 0; left: 47%; width: 96%; height: 100%; transform: translate(-50%,calc(-1 * var(--helix-lift, 0px))); fill: none; stroke: #62237226; stroke-width: 1.25; stroke-dasharray: 1 6; stroke-linecap: round; pointer-events: none; }
 .helix-filament .helix-flight-trail { stroke: #b589483d; stroke-dasharray: 2 7; stroke-linecap: round; }
 .helix-filament .helix-flight-duck { fill: #b5894840; stroke: none; }
 .helix-filament .helix-registration { stroke: #62237226; }
@@ -185,14 +185,23 @@
 .helix-scroll-status p, .helix-position { font: 11px/1.5 var(--mono); color: #79566f; white-space: nowrap; }
 .helix-progress { flex: 1; height: 2px; background: var(--helix-rule); }
 .helix-progress > span { display: block; width: 100%; height: 100%; background: var(--helix-purple); transform: scaleX(0); transform-origin: left; }
-.helix-enabled .cta-strip { padding-block: 18px; }
+.helix-enabled .cta-strip { padding-block: 32px; }
 .helix-space:focus-visible { outline: 2px solid var(--helix-purple); outline-offset: -3px; }
 @media (max-height:820px) and (min-width:961px) {
-  .helix-enabled .helix-pin { padding-top: 68px; padding-bottom: 20px; }
-  .helix-enabled .helix-sidebar { gap: 24px; padding-block: 8px; }
+  .helix-enabled .helix-pin { padding-top: 40px; padding-bottom: 40px; }
+  .helix-enabled .helix-sidebar { gap: 16px; }
   .helix-detail h3 { font-size: clamp(34px,2.7vw,44px); }
   .helix-detail__description { font-size: 17px; line-height: 1.55; }
   .helix-enabled .helix-scroll-status { padding: 12px 0 22px; }
+}
+@media (max-height:740px) and (min-width:961px) {
+  .helix-enabled .helix-pin { gap: 12px; }
+  .helix-enabled .helix-heading { padding-bottom: 12px; }
+  .helix-enabled .services-h { font-size: 48px; margin-top: 0; }
+  .helix-enabled .helix-heading .eyebrow { display: none; }
+  .helix-detail h3 { font-size: 30px; margin: 12px 0 16px; }
+  .helix-detail__description { font-size: 16px; line-height: 1.5; }
+  .helix-detail__tags { padding-top: 12px; }
 }
 @media (max-width:960px) {
   .services--helix { padding-inline: 20px; }

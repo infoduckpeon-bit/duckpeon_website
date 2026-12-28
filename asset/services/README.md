@@ -1,7 +1,52 @@
-# What We Do: Creative Archive experiment
+# What We Do: Helix composition experiment
 
-Branch: `experiment/services-creative-archive`, based on main `b491d62`.
-The previous approved helix remains in main. No new animation dependencies.
+Current branch: `experiment/helix-composition`.
+The preceding Creative Archive version is saved at commit `3670dd1` on
+`experiment/services-creative-archive`. Main remains at `b491d62`.
+This composition experiment is separate and awaits visual approval.
+
+## Persistent heading refinement
+
+The heading now sits inside `.helix-pin` as its first grid row. It remains visible
+through the complete five-card sequence at a compact 52-80px desktop size (48px
+on short screens). The existing heading element is moved, not duplicated.
+
+The contact CTA sits after the scroll track, so the heading can use its previous
+space without excessively shrinking the cards. The pin keeps 40px bottom clearance.
+Scene height fitting uses 650px and a maximum 36px lift beneath the heading.
+Exit travel also respects the heading's top edge, keeping it visible until the
+last service finishes. The entire section then moves away in normal document flow.
+Mobile and reduced-motion layouts retain normal heading/content order.
+
+Browser checks cover heading visibility at service 02 and 05, the three-card
+bounds, number/keyboard navigation, footer clearance and mobile/static fallbacks.
+These refinements supersede the earlier heading-scroll-away and 110px-lift notes.
+
+## Composition changes
+
+- Desktop heading reduced 12.5%; combined heading/padding spacing is roughly
+  50px shorter on a typical laptop. The heading still scrolls away naturally.
+- Active card base width is 484px (10% larger than the checkpoint), with softer
+  shadows. Scene perspective is 1450px and depth is 425px; vertical pitch is 100px.
+- Only the active card and its two neighbours are prominent at rest. Smooth
+  opacity falloff begins at distance 1.05 and completes by 1.8, before modulo wrap.
+- The horizontal radius starts at 340px, then fits the actual projected neighbour
+  bounds on resize. The active card retains its width rather than shrinking to
+  accommodate side cards.
+- The composition lifts by up to 110px, bounded by the previous card's top edge.
+  The pin uses 40px top/bottom padding. At 1366x768 the final active card is about
+  413px wide (previously 373px) and starts around y=73px (previously y=167px).
+- The sidebar starts at the active card's top, navigation sits 16px after its
+  reserved copy area, and service tags use gold dot separators.
+- A broad, subtle dotted orbital path replaces the narrow vertical filament.
+- Departure is capped by the active card's top clearance, up to the original
+  18vh, so the final card finishes while its top remains 40px inside the viewport.
+  This prevents the lifted card clipping during keyboard/button navigation to 05.
+- Mobile swipe, reduced-motion grid, exact-service navigation and the continuous
+  scroll timeline remain intact. No new imagery, fonts, or palette introduced.
+
+The notes below document the underlying Creative Archive checkpoint; geometry
+values in this composition section supersede the original tuning values.
 
 ## Files
 
