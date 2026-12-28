@@ -6,7 +6,7 @@
 <title>Duckpeon — Creator-Led Agency</title>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Archivo:ital,wdth,wght@0,62..125,100..900;1,62..125,100..900&family=Inter+Tight:wght@400..900&family=Instrument+Serif:ital@0;1&family=Martian+Mono:wght@300;400;600&family=DM+Sans:wght@400&family=IBM+Plex+Mono:wght@400;500&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Archivo:ital,wdth,wght@0,62..125,100..900;1,62..125,100..900&family=Inter+Tight:wght@400..900&family=Instrument+Serif:ital@0;1&family=Martian+Mono:wght@300;400;600&family=Space+Grotesk:wght@600;700&family=DM+Sans:wght@400;500;600&family=IBM+Plex+Mono:wght@400;500&display=swap" rel="stylesheet">
 <style>
 :root{
   --purple:#622372;--purple-deep:#2a1030;
@@ -138,18 +138,18 @@ body.hero-art .vf-read.l{opacity:0}
 @media(max-width:760px){.vf-read.r{display:none}.viewfinder{inset:8px}}
 
 /* ═══ HEADER ═══ */
-header{position:fixed;top:0;left:0;right:0;z-index:800;
+#hdr{position:fixed;top:0;left:0;right:0;z-index:800;
   display:grid;grid-template-columns:1fr auto 1fr;align-items:center;
   padding:22px var(--edge);color:var(--fg);
   opacity:0;transform:translateY(-16px);
   transition:opacity 1s var(--ease) .55s,transform 1s var(--ease) .55s}
-.ready header{opacity:1;transform:none}
+.ready #hdr{opacity:1;transform:none}
 .hdr-social{display:none;gap:18px}
 .hdr-social a i{font-style:normal;margin-left:2px;font-size:.92em}
 /* over the hero art the links sit top-right beside the burger, as in the
    reference. The whole bar is re-columned so the brand slot collapses rather
    than stretching; every other section keeps the 3-column grid. */
-body.hero-art header{grid-template-columns:1fr auto auto;
+body.hero-art #hdr{grid-template-columns:1fr auto auto;
   column-gap:26px;align-items:start}
 body.hero-art .hdr-social{display:flex;grid-column:2;color:var(--ochre);align-self:center}
 body.hero-art .hdr-social a{opacity:.95}
@@ -404,29 +404,6 @@ h1,h2,h3{color:var(--fg);overflow-wrap:break-word}
   text-shadow:0 2px 12px rgba(0,0,0,.5)}
 .frame--artwork .frame-title{color:var(--cream)}
 @media(max-width:760px){.frame-body{flex-direction:column;align-items:flex-start}.frame-client{text-align:left}}
-
-/* ═══ CASE ═══ */
-.case{padding-top:clamp(100px,13vw,180px);padding-bottom:clamp(100px,13vw,180px)}
-.case-lead{font-size:clamp(26px,4.4vw,62px);font-weight:500;letter-spacing:-.04em;
-  line-height:1.08;max-width:19ch;margin:26px 0 clamp(48px,7vw,90px);color:var(--purple)}
-.case-grid{display:grid;grid-template-columns:1.15fr 1fr;gap:clamp(30px,4.5vw,70px);align-items:start}
-.reel{position:relative;aspect-ratio:16/10;overflow:hidden;cursor:pointer}
-.reel video{width:100%;height:100%;object-fit:cover}
-.reel::after{content:'';position:absolute;inset:0;background:rgba(16,12,20,.25);transition:background .6s var(--ease)}
-.reel:hover::after{background:rgba(16,12,20,.02)}
-.case-side h3{font-size:clamp(24px,3.2vw,44px);font-weight:600;letter-spacing:-.04em;line-height:1.06;color:var(--purple)}
-.case-side p{color:var(--mu);font-size:15px;margin:16px 0 30px;max-width:42ch}
-.stats{display:grid;grid-template-columns:1fr 1fr;gap:1px;background:var(--ln);border-top:1px solid var(--ln)}
-.stat{background:var(--bg);padding:24px 0 8px}
-.stat b{display:block;font-size:clamp(32px,4.2vw,58px);font-weight:600;letter-spacing:-.04em;
-  line-height:1;font-variant-numeric:tabular-nums;color:var(--pink)}
-.stat span{font-family:var(--mono);font-size:9px;letter-spacing:.11em;text-transform:uppercase;color:var(--mu)}
-.link-u{display:inline-flex;align-items:center;gap:9px;margin-top:30px;position:relative;
-  font-family:var(--mono);font-size:10px;letter-spacing:.11em;text-transform:uppercase;padding-bottom:5px;
-  transition:gap .5s var(--ease)}
-.link-u::after{content:'';position:absolute;left:0;right:0;bottom:0;height:1px;background:var(--ac)}
-.link-u:hover{gap:18px}
-@media(max-width:900px){.case-grid{grid-template-columns:1fr}}
 
 /* ═══════════════════════════════════════════════════════════
    NETWORK — clustered creator graph.
@@ -747,6 +724,8 @@ h1,h2,h3{color:var(--fg);overflow-wrap:break-word}
 <link rel="stylesheet" href="asset/why_choose_us/why-choose.css">
 <link rel="stylesheet" href="asset/services/service-helix.css">
 <link rel="stylesheet" href="asset/showreel/showreel.css">
+<link rel="stylesheet" href="asset/milestones/milestones.css">
+<script src="asset/milestones/milestones.js" defer></script>
 <link rel="stylesheet" href="asset/banners/banner-crossfade.css">
 <link rel="stylesheet" href="asset/origin/origin.css">
 <script src="asset/showreel/showreel.js?v=2-audio-2" defer></script>
@@ -878,25 +857,51 @@ h1,h2,h3{color:var(--fg);overflow-wrap:break-word}
   </div>
 </section>
 
-<!-- CASE -->
-<section class="case" data-bg="244,237,226" data-fg="31,21,24" data-mu="107,90,82" data-ln="107,90,82" data-lna=".2" data-ac="226,99,140">
-  <div class="eyebrow rv"><span>Case study</span></div>
-  <h2 class="case-lead split">Behind every number there's a room full of people who didn't sleep.</h2>
-  <div class="case-grid">
-    <div class="reel clip" data-cursor="Play" role="button" tabindex="0">
-      <video src="https://commondatastorage.googleapis.com/gtv-videos-bucket/sample/TearsOfSteel.mp4" muted loop playsinline preload="metadata"></video>
-    </div>
-    <div class="case-side rv d1">
-      <h3>Campaign Name Placeholder</h3>
-      <p>Shifted Pathao from struggling engagement to 1B+ views on TikTok. Native, Gen-Z-aligned content scaled organically across Instagram and Facebook, becoming their fastest-growing social channel.</p>
-      <div class="stats">
-        <div class="stat"><b data-count="35" data-suffix="%">0%</b><span>Engagement lift</span></div>
-        <div class="stat"><b data-count="24" data-suffix="%">0%</b><span>Revenue growth</span></div>
-        <div class="stat"><b data-count="1.2" data-suffix="M">0M</b><span>Organic reach</span></div>
-        <div class="stat"><b data-count="9" data-pad="2">00</b><span>Days to ship</span></div>
+<!-- MILESTONES: growth, recognition, and the next flight. -->
+<section class="milestones" id="milestones" aria-labelledby="milestones-heading" data-bg="246,240,229" data-fg="40,17,47" data-mu="107,90,82" data-ln="40,17,47" data-lna=".18" data-ac="100,38,115">
+  <div class="milestones-bento">
+    <header class="milestones-banner" data-milestone-reveal>
+      <div class="milestones-banner-photo"><img src="https://pub-231d33b88e1a479ab71ef7daf1f2aea9.r2.dev/yet-to-decided/creator.jpg" width="1440" height="960" alt="Duckpeon's creative community gathered outdoors" loading="lazy" decoding="async"></div>
+      <div class="milestones-banner-copy">
+        <p class="milestones-label">The Duckpeon mindset</p>
+        <h2 id="milestones-heading">MEDIOCRITY WAS<br><em>Never</em> AN OPTION.</h2>
       </div>
-      <a href="#" class="link-u">View project →</a>
-    </div>
+    </header>
+    <article class="milestones-card milestones-clients" data-milestone-reveal>
+      <h3 class="milestones-label">Clients</h3>
+      <p class="milestones-number" role="img" aria-label="90 plus clients"><span data-milestone-count="90" aria-hidden="true">90</span><span class="milestones-plus" aria-hidden="true">+</span></p>
+      <svg class="milestones-client-art" viewBox="0 0 260 260" fill="none" aria-hidden="true">
+        <defs><mask id="milestone-route-mask"><path class="milestones-route-reveal" d="M18 235C-20 139 210 228 181 131C160 57 57 75 88 129C120 182 197 82 207 39" pathLength="1" stroke="white" stroke-width="5"/></mask></defs>
+        <path d="M18 235C-20 139 210 228 181 131C160 57 57 75 88 129C120 182 197 82 207 39" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-dasharray="1 8" mask="url(#milestone-route-mask)"/>
+        <g class="milestones-duck" transform="translate(207 39)"><path d="M-15 3C-10 4-4 2 0-2C-7-7-9-16-5-23C1-22 7-15 9-9C10-16 15-19 20-16C24-13 24-9 23-6L31-3L22 0C20 9 10 16-1 15C-10 15-18 10-21 4Z" fill="currentColor" transform="scale(.65)"/></g>
+        <g class="milestones-stars" stroke="currentColor" stroke-width="1.75" stroke-linecap="round"><path d="M41 74v16M33 82h16M220 179v12M214 185h12M142 35v8M138 39h8"/></g>
+      </svg>
+      <div class="milestones-client-copy"><h4>Brands that trusted us.</h4><p>Different industries. Different challenges. One creative partner.</p></div>
+    </article>
+    <article class="milestones-card milestones-campaigns" data-milestone-reveal>
+      <h3 class="milestones-label">Campaigns</h3>
+      <p class="milestones-number" role="img" aria-label="48 campaigns"><span data-milestone-count="48" aria-hidden="true">48</span></p>
+      <p class="milestones-caption">Ideas brought to life.</p>
+      <svg class="milestones-plane-art" viewBox="0 0 150 130" fill="none" aria-hidden="true">
+        <path d="M8 119C70 119 16 65 67 67" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-dasharray="1 7"/>
+        <g class="milestones-plane" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><path d="M52 46L133 12L109 86L86 61L70 75L72 53L52 46Z"/><path d="M72 53L133 12L86 61M70 75L86 61"/></g>
+      </svg>
+    </article>
+    <a class="milestones-card milestones-recognition milestones-recognition--trophy" data-milestone-reveal href="https://www.instagram.com/duckpeon/p/DGqo6tgA70J/" target="_blank" rel="noopener noreferrer" aria-labelledby="recognition-title recognition-detail">
+      <p class="milestones-label">Recognition / 2024</p>
+      <h3 id="recognition-title">Our First <em>Flight.</em></h3>
+      <p class="milestones-award-name" id="recognition-detail">Bronze <span>&mdash; Digital Marketing Award 2024</span></p>
+      <p class="milestones-category">Best Use of Under 10 Seconds Video</p>
+      <span class="milestones-award-link">Quick Bites, Big Buzz <svg viewBox="0 0 16 16" fill="none" aria-hidden="true"><path d="M3 13L13 3M3 3h10v10" stroke="currentColor" stroke-width="1.5"/></svg></span>
+      <span class="milestones-trophy"><img src="asset/milestones/award-trophy-cutout.png" width="1261" height="1247" alt="Bronze Digital Marketing Award 2024 trophy" loading="lazy" decoding="async"></span>
+    </a>
+    <article class="milestones-card milestones-vision" data-milestone-reveal>
+      <p class="milestones-label">Vision / 2027</p>
+      <h3>The dream is<br>bigger than<br><em>ever.</em></h3>
+      <p class="milestones-copy">By 2027, we aim to become one of Bangladesh's leading full-service marketing agencies, bringing strategy, creativity and digital innovation under one roof.</p>
+      <span class="milestones-year" aria-hidden="true">2027</span>
+      <svg class="milestones-vision-art" viewBox="0 0 240 280" fill="none" aria-hidden="true"><path class="milestones-ascent" d="M12 270C211 238 33 137 148 102C195 87 185 39 221 14" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-dasharray="1 8"/><g class="milestones-stars" stroke="currentColor" stroke-width="1.75"><path d="M221 7v14M214 14h14M186 139v10M181 144h10"/></g></svg>
+    </article>
   </div>
 </section>
 
@@ -1327,7 +1332,7 @@ const PALETTES=[...document.querySelectorAll('[data-bg]')].map(el=>({
 
 const LABELS=[
   ['.hero','SEC 01 — INDEX'],['.showreel','SEC 02 — SHOWREEL'],
-  ['.work','SEC 03 — WORK'],['.case','SEC 04 — CASE'],
+  ['.work','SEC 03 — WORK'],['.milestones','SEC 04 — MILESTONES'],
   ['.services','SEC 05 — SERVICES'],['.bento','SEC 06 — WHY US'],
   ['.origin','SEC 07 — OUR STORY'],
   ['.faq','SEC 08 — FAQ'],['.footer','SEC 09 — CONTACT']

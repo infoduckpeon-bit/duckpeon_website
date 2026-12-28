@@ -1,0 +1,219 @@
+/* Scoped tokens keep the rest of the approved website unchanged. */
+.milestones {
+  --ms-plum: #28112f;
+  --ms-midnight: #190d20;
+  --ms-purple: #642673;
+  --ms-pink: #f5a0be;
+  --ms-ivory: #f6f0e5;
+  --ms-sand: #ebe2d2;
+  --ms-coral: #e5658a;
+  --ms-bronze: #874725;
+  --ms-white: #fff9f0;
+  --ms-ease: cubic-bezier(.22, 1, .36, 1);
+  padding: 72px 6vw;
+  background: var(--ms-ivory);
+  color: var(--ms-plum);
+  font-family: 'DM Sans', sans-serif;
+}
+.milestones-bento {
+  display: grid;
+  grid-template-columns: minmax(0,36fr) minmax(0,27fr) minmax(0,37fr);
+  grid-template-areas: "banner banner banner" "clients campaigns vision" "clients recognition vision";
+  grid-template-rows: minmax(280px, auto) minmax(230px, auto) minmax(230px, auto);
+  gap: 20px;
+  max-width: 1680px;
+  margin-inline: auto;
+}
+.milestones-banner, .milestones-card { border-radius: 20px; overflow: hidden; }
+.milestones-label {
+  margin: 0;
+  font: 500 13px/1.5 'IBM Plex Mono', monospace;
+  text-transform: uppercase;
+  letter-spacing: .1em;
+  color: inherit;
+}
+.milestones-banner {
+  grid-area: banner;
+  position: relative;
+  isolation: isolate;
+  min-height: 300px;
+  background: var(--ms-plum);
+  color: var(--ms-white);
+  display: grid;
+  grid-template-columns: 45% 55%;
+}
+.milestones-banner-photo { position: absolute; inset: 0 40% 0 0; z-index: -1; overflow: hidden; }
+.milestones-banner-photo img {
+  width: 100%; height: 100%; display: block;
+  object-fit: cover; object-position: 50% 75%; filter: grayscale(1);
+}
+.milestones-banner-photo::after {
+  content: ''; position: absolute; inset: 0;
+  background: linear-gradient(90deg, rgb(40 17 47 / .18) 25%, rgb(40 17 47 / .5) 64%, var(--ms-plum));
+}
+.milestones-banner::before {
+  content: ''; position: absolute; inset: 0; z-index: 2; pointer-events: none;
+  opacity: .035;
+  background-image: radial-gradient(var(--ms-white) .6px, transparent .7px), radial-gradient(var(--ms-white) .5px, transparent .6px);
+  background-size: 5px 7px, 7px 5px;
+  background-position: 0 0, 3px 2px;
+}
+.milestones-banner-copy { grid-column: 2; padding: 40px clamp(32px,3vw,56px) 40px 0; align-self: center; }
+.milestones-banner-copy .milestones-label { color: var(--ms-pink); margin-bottom: 24px; font-size: 13px; }
+.milestones-banner h2 {
+  color: var(--ms-white); margin: 0;
+  font: 700 clamp(38px,3.35vw,64px)/1.05 'Space Grotesk',sans-serif;
+  letter-spacing: -.03em;
+}
+.milestones-banner em { position: relative; font: italic 400 1.14em/1 'Instrument Serif',serif; color: var(--ms-pink); }
+.milestones-banner em::after { content: ''; position: absolute; left: 0; bottom: -.03em; width: 100%; height: .08em; border-bottom: 2px solid currentColor; border-radius: 50%; transform: rotate(-3deg); opacity: .75; }
+.milestones-card { position: relative; isolation: isolate; min-width: 0; padding: clamp(32px,2.5vw,48px); display: flex; flex-direction: column; }
+.milestones-card h3, .milestones-card h4, .milestones-card p { color: inherit; }
+.milestones-number { position: relative; z-index: 1; margin: 20px 0 24px; width: max-content; font: 700 144px/.95 'Space Grotesk',sans-serif; letter-spacing: -.05em; font-variant-numeric: tabular-nums; }
+.milestones-plus { display: inline-block; font-size: .58em; vertical-align: 14%; }
+.milestones-clients { grid-area: clients; background: var(--ms-pink); color: var(--ms-plum); min-height: 480px; }
+.milestones-clients .milestones-number { margin-top: 40px; }
+.milestones-client-copy { position: relative; z-index: 1; margin-top: auto; max-width: 29ch; }
+.milestones-client-copy h4 { margin: 0 0 16px; font: 600 24px/1.15 'Space Grotesk',sans-serif; letter-spacing: -.02em; }
+.milestones-client-copy p { margin: 0; font-size: 17px; line-height: 1.55; }
+.milestones-client-art { position: absolute; width: 250px; height: 250px; top: 74px; right: -28px; color: var(--ms-plum); opacity: .2; pointer-events: none; }
+.milestones-campaigns { grid-area: campaigns; background: var(--ms-purple); color: var(--ms-white); padding: 28px 32px; min-height: 230px; }
+.milestones-campaigns .milestones-number { font-size: 88px; letter-spacing: -.04em; margin: 12px 0 16px; }
+.milestones-caption { position: relative; z-index: 1; margin: auto 0 0; font-size: 17px; line-height: 1.5; }
+.milestones-plane-art { position: absolute; right: 24px; top: 66px; width: 112px; overflow: visible; color: var(--ms-pink); opacity: .7; pointer-events: none; }
+.milestones-plane { transform-box: fill-box; transform-origin: center; transition: transform 650ms var(--ms-ease); }
+.milestones-campaigns.ms-enter .milestones-plane { animation: ms-plane-takeoff 1100ms var(--ms-ease) calc(var(--ms-delay,0ms) + 200ms) backwards; }
+@keyframes ms-plane-takeoff {
+  from { transform: translate(-28px,28px) rotate(12deg); opacity: 0; }
+  25% { opacity: 1; }
+  to { transform: translate(0,0) rotate(0); opacity: 1; }
+}
+.milestones-recognition {
+  grid-area: recognition; padding: 28px 32px;
+  background: var(--ms-sand); color: var(--ms-plum);
+  text-decoration: none; gap: 8px; min-height: 230px;
+  transition: transform 300ms var(--ms-ease), background-color 300ms var(--ms-ease);
+}
+.milestones-recognition .milestones-label { font-size: 13px; color: var(--ms-bronze); }
+.milestones-recognition h3 { margin: 0 0 4px; font: 600 30px/1.15 'Space Grotesk',sans-serif; letter-spacing: -.02em; }
+.milestones-recognition em { font: italic 400 1.18em/1 'Instrument Serif',serif; color: var(--ms-bronze); }
+.milestones-award-name { margin: 0; font-size: 15px; line-height: 1.45; font-weight: 600; color: var(--ms-bronze) !important; }
+.milestones-award-name span { font-weight: 400; }
+.milestones-category { margin: 0; font-size: 14px; line-height: 1.5; }
+.milestones-award-link { display: inline-flex; gap: 10px; align-items: center; margin-top: auto; padding-top: 4px; font-size: 14px; line-height: 1.5; font-weight: 500; }
+.milestones-award-link svg { width: 14px; height: 14px; flex-shrink: 0; transition: transform 350ms var(--ms-ease); }
+.milestones-recognition:focus-visible { outline: 3px solid var(--ms-purple); outline-offset: 5px; }
+.milestones-vision { grid-area: vision; background: var(--ms-midnight); color: var(--ms-white); min-height: 480px; }
+.milestones-vision > *:not(svg):not(.milestones-year) { position: relative; z-index: 1; }
+.milestones-vision .milestones-label { color: var(--ms-pink); }
+.milestones-vision h3 { margin: 32px 0 28px; font: 600 clamp(40px,2.65vw,52px)/1.05 'Space Grotesk',sans-serif; letter-spacing: -.03em; }
+.milestones-vision h3 em { font: italic 400 1.2em/.95 'Instrument Serif',serif; color: var(--ms-pink); }
+.milestones-copy { margin: auto 0 0; max-width: 36ch; font-size: 18px; line-height: 1.6; }
+.milestones-year { position: absolute; right: -12px; bottom: 26px; z-index: 0; font: 700 clamp(140px,10vw,200px)/1 'Space Grotesk',sans-serif; letter-spacing: -.06em; color: transparent; -webkit-text-stroke: 1px var(--ms-pink); opacity: .06; pointer-events: none; }
+.milestones-vision-art { position: absolute; width: 160px; right: -14px; top: 64px; color: var(--ms-pink); opacity: .2; pointer-events: none; }
+.milestones-vision::after { content: ''; position: absolute; z-index: 0; width: 70%; height: 60%; right: 0; bottom: 0; background: radial-gradient(ellipse at bottom right, rgb(100 38 115 / .2), transparent 70%); pointer-events: none; }
+/* No hidden content at rest: enhancements are applied only on viewport entry. */
+.ms-enter { animation: ms-card-in 500ms var(--ms-ease) var(--ms-delay,0ms) backwards; }
+.milestones-banner.ms-enter .milestones-banner-photo img { animation: ms-photo-in 1000ms var(--ms-ease) both; }
+.milestones-banner.ms-enter .milestones-banner-copy { animation: ms-card-in 600ms var(--ms-ease) 100ms backwards; }
+.milestones-duck { transform-box: view-box; transform-origin: 0 0; }
+.ms-enter .milestones-route-reveal { stroke-dasharray: 1; animation: ms-route 1800ms var(--ms-ease) both; }
+.ms-enter .milestones-stars { animation: ms-stars 2000ms ease-out both; }
+@keyframes ms-card-in { from { opacity: 0; transform: translateY(16px); } to { opacity: 1; transform: none; } }
+@keyframes ms-photo-in { from { transform: scale(1.055); } to { transform: scale(1); } }
+@keyframes ms-route { from { stroke-dashoffset: 1; } to { stroke-dashoffset: 0; } }
+@keyframes ms-stars { from { opacity: 0; transform: translateY(3px); } to { opacity: 1; transform: none; } }
+@media (hover:hover) and (prefers-reduced-motion:no-preference) {
+  .milestones-campaigns:hover .milestones-plane { transform: translate(22px,-24px) rotate(-8deg); }
+  .milestones-recognition:hover { transform: translateY(-4px); background: #f0e7d8; }
+  .milestones-recognition:hover .milestones-award-link svg { transform: translate(2px,-2px); }
+}
+@media (min-width:1800px) { .milestones-clients .milestones-number { font-size: 160px; } }
+@media (min-width:1200px) and (max-width:1399px) {
+  .milestones-card { padding: 32px; }
+  .milestones-campaigns, .milestones-recognition { padding: 28px; }
+  .milestones-recognition h3 { font-size: 28px; }
+  .milestones-plane-art { width: 100px; right: 18px; }
+  .milestones-client-art { width: 220px; right: -12px; }
+}
+@media (min-width:768px) and (max-width:1199px) {
+  .milestones { padding: 56px 5vw; }
+  .milestones-bento { grid-template-columns: minmax(0,1fr) minmax(0,1fr); grid-template-areas: "banner banner" "clients campaigns" "clients recognition" "vision vision"; grid-template-rows: auto auto auto auto; }
+  .milestones-banner { min-height: 280px; grid-template-columns: 40% 60%; }
+  .milestones-banner h2 { font-size: clamp(34px,4vw,46px); }
+  .milestones-banner-copy { padding-right: 28px; }
+  .milestones-number { font-size: 120px; }
+  .milestones-card { padding: 32px; }
+  .milestones-vision { min-height: 350px; display: grid; grid-template-columns: 1fr 1fr; gap: 24px 32px; }
+  .milestones-vision .milestones-label { grid-column: 1/-1; }
+  .milestones-vision h3 { margin: 0; }
+  .milestones-copy { margin: 0; align-self: center; }
+  .milestones-vision-art { right: 30%; }
+}
+@media (max-width:767px) {
+  .milestones { padding: 48px 20px; }
+  .milestones-bento { grid-template-columns: minmax(0,1fr); grid-template-areas: "banner" "clients" "campaigns" "recognition" "vision"; grid-template-rows: none; gap: 16px; }
+  .milestones-banner, .milestones-card { border-radius: 16px; }
+  .milestones-banner { display: flex; flex-direction: column; justify-content: flex-end; min-height: 400px; }
+  .milestones-banner-photo { inset: 0 0 28% 0; }
+  .milestones-banner-photo::after { background: linear-gradient(to bottom, rgb(40 17 47 / .12) 15%, var(--ms-plum) 100%); }
+  .milestones-banner-copy { padding: 180px 24px 32px; align-self: auto; }
+  .milestones-banner-copy .milestones-label { font-size: 12px; margin-bottom: 16px; }
+  .milestones-banner h2 { font-size: clamp(30px,8.5vw,40px); }
+  .milestones-card { padding: 24px; }
+  .milestones-label { font-size: 12px; }
+  .milestones-clients { min-height: 390px; }
+  .milestones-clients .milestones-number { font-size: 108px; margin-top: 32px; }
+  .milestones-client-copy h4 { font-size: 24px; }
+  .milestones-client-copy p, .milestones-caption, .milestones-copy { font-size: 16px; }
+  .milestones-client-art { width: 210px; height: 210px; top: 52px; right: -20px; }
+  .milestones-campaigns { min-height: 230px; }
+  .milestones-campaigns .milestones-number { font-size: 80px; }
+  .milestones-plane-art { width: 120px; right: 20px; top: 62px; }
+  .milestones-recognition { min-height: 250px; gap: 12px; }
+  .milestones-recognition h3 { font-size: 28px; }
+  .milestones-vision { min-height: 460px; }
+  .milestones-vision h3 { font-size: 40px; margin-top: 32px; }
+  .milestones-copy { max-width: 34ch; }
+}
+@media (prefers-reduced-motion:reduce) {
+  .milestones *, .milestones *::before, .milestones *::after { animation: none !important; transition: none !important; }
+}
+
+/* Actual award artwork isolated from the user-supplied screenshot. */
+.milestones-recognition--trophy .milestones-award-name,
+.milestones-recognition--trophy .milestones-category { max-width: 62%; }
+.milestones-trophy {
+  position: absolute;
+  right: 12px;
+  bottom: 48px;
+  width: 33%;
+  max-width: 150px;
+  transform: rotate(6deg);
+  transform-origin: 50% 80%;
+  transition: transform 400ms var(--ms-ease);
+  pointer-events: none;
+  filter: drop-shadow(0 6px 5px rgb(40 17 47 / .15));
+}
+.milestones-trophy img { display: block; width: 100%; height: auto; }
+.milestones-trophy::after {
+  content: ''; position: absolute; inset: 0;
+  background: linear-gradient(110deg, transparent 35%, rgb(255 249 240 / .28) 50%, transparent 65%);
+  background-size: 300% 100%; background-position: 100% 0;
+  -webkit-mask-image: url('./award-trophy-cutout.png');
+  mask-image: url('./award-trophy-cutout.png');
+  -webkit-mask-size: contain; mask-size: contain;
+  -webkit-mask-repeat: no-repeat; mask-repeat: no-repeat;
+  opacity: 0;
+}
+@media (hover:hover) and (prefers-reduced-motion:no-preference) {
+  .milestones-recognition:hover .milestones-trophy,
+  .milestones-recognition:focus-visible .milestones-trophy { transform: rotate(0deg) scale(1.05); }
+  .milestones-recognition:hover .milestones-trophy::after,
+  .milestones-recognition:focus-visible .milestones-trophy::after { animation: ms-trophy-light 600ms ease-out; }
+}
+@keyframes ms-trophy-light {
+  0% { background-position: 100% 0; opacity: 0; }
+  25% { opacity: 1; }
+  100% { background-position: 0 0; opacity: 0; }
+}
